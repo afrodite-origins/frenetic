@@ -203,18 +203,18 @@
     <button id="btnHelp" title="Ajuda" aria-label="Ajuda">?</button>
     <h1>JORNADA AO OLIMPO</h1>
     <div class="selrow">
-      <button class="selbtn" id="actSel"><small>Ato (toque para trocar)</small><span id="actSelTxt"></span></button>
+      <button class="selbtn" id="actSel"><small>Ato</small><span id="actSelTxt"></span></button>
       <button class="selbtn" id="diffSel" style="flex:.62"><small>Dificuldade</small><span id="diffSelTxt"></span></button>
     </div>
     <div id="journeyMap"></div>
     <div id="nodeInfo"></div>
-    <div id="jLegend">Pegadas = fases (passe o mouse ou toque para ver) · rosto = guardião · 🔥 fogueira (início do Ato e antes do Chefe: chame amigos) · 🏰 castelo</div>
-    <div class="cls-label">Forma da Afrodite</div>
+    <div id="jLegend">👣 fases · 😤 guardião · 🔥 fogueira · 🏰 castelo</div>
+    <div class="cls-label">Forma</div>
     <div class="class-row" id="classRow">
-      <button class="class-btn sel" data-class="paladina">🛡️<br>Guardiã<small>lança + escudo</small></button>
-      <button class="class-btn" data-class="maga">🔮<br>Maga<small>orbe</small></button>
-      <button class="class-btn" data-class="assassina">🗡️<br>Malandra<small>adaga</small></button>
-      <button class="class-btn" data-class="curandeira">🕊️<br>Sedutora<small>chicote</small></button>
+      <button class="class-btn sel" data-class="paladina">🛡️<br>Guardiã</button>
+      <button class="class-btn" data-class="maga">🔮<br>Maga</button>
+      <button class="class-btn" data-class="assassina">🗡️<br>Malandra</button>
+      <button class="class-btn" data-class="curandeira">🕊️<br>Sedutora</button>
     </div>
     <button class="btn" id="btnStart">▶ Entrar</button>
   </div>
@@ -269,6 +269,14 @@
     <div id="gpStatus"><span class="gp-ico">🎮</span><b>Controle conectado</b><span id="gpName"></span><br><b>A</b> pula · <b>X</b> ataca (segurar = carregado) · <b>B</b> rola (segurar = dash giratório) · <b>Y</b> Habilidade 1 · <b>RB</b> Habilidade 3 / interagir (contextual) · <b>RT</b> Habilidade 4 · <b>LT</b> segurar = trocar de FORMA · <b>LB</b> segurar = Habilidade 2 da forma · <b>L3</b> liga/desliga correr · <b>Start</b> começa/pausa.</div>
     <h3>Progressão</h3>
     <p>Cada mapa tem nome, mobs próprios nas fases 1–9 e um <b>guardião (ou o Chefe do Ato) na fase 10</b>, com o golpe dele anunciado. Chefes de Ato derrubam a <b>arma exclusiva da classe</b>, peças do <b>conjunto de 10</b> (bônus em 3/5/7/10) e baús de <b>encantamento +1 a +16</b> (a aura da arma muda de cor: azul, amarelo, roxo, laranja, vermelho). Fogueiras antes de Hefesto e Caronte deixam você se preparar. <b>Zeus</b> espera no Mapa 60 do Mito. A protagonista usa um modelo 3D gratuito gerado com Ara 3D Gen (open-source), na versão leve.</p>
+    <h3>Elementos do chão</h3>
+    <p>Cada elemento do chão tem <b>cor e forma próprias</b> e mostra uma <b>etiqueta curta</b> quando você chega perto — e, quando está agindo, mostra <b>números, partículas e som</b>. Código de cores do jogo inteiro: <b style="color:#7de05a">veneno = verde</b> (dano por tempo) · <b style="color:#3f8cff">água = azul</b> (pisando nela, o elemento <b style="color:#ffe14d">raio</b> conduz e dá <b>+50% de dano</b>) · <b style="color:#ff8a3c">lava/fogo = laranja</b> (queima quem pisar) · <b style="color:#59e3ff">gelo = ciano</b> (deixa lento) · <b style="color:#ffe14d">raio = amarelo</b> (atordoa e fere) · <b style="color:#7dff8a">cura = verde-claro/rosa</b>. Os rastros elementais do dash giratório seguem o mesmo código.</p>
+    <h3>Voltar de fase</h3>
+    <p>Pausar o jogo (botão <b>⏸</b>, tecla <b>Esc</b>/<b>P</b> ou <b>Start</b> no controle) abre um menu curto: <b>🗺️ Mapa</b> leva de volta a <b>qualquer fase já desbloqueada</b> desta run — sem morrer, sem sair do jogo e sem recomeçar. Progresso, habilidades desbloqueadas e o nível das 4 formas são mantidos.</p>
+    <p><b>Farm:</b> repetir fase antiga é o ciclo de grind — os inimigos renascem e dão o <b>XP daquela fase</b> (menos que avançar, mas acumula de verdade), e o seu <b>nível nunca cai</b> ao voltar: ele só sobe com o XP total. Formas, habilidades, equipamento, aliados e almas ficam. Em fase já limpa, <b>baú dá só +150 almas</b>, sem peça nova.</p>
+    <h3>Acessibilidade</h3>
+    <p>Tremor de tela: <input type="range" id="a11yShake" min="0" max="100" value="100" style="vertical-align:middle;accent-color:#c9a86a"> <b id="a11yShakeVal">100%</b><br>
+    <label style="cursor:pointer"><input type="checkbox" id="a11yFlash" style="accent-color:#c9a86a"> Reduzir flashes (clarões e o véu vermelho de dano mais suaves)</label></p>
     <button class="btn" id="btnHelpClose" style="margin-top:18px">Voltar ao mapa</button>
   </div>
 </div>
@@ -365,7 +373,7 @@ container.appendChild(renderer.domElement);
   scene.environment=et;
 })();
 
-function mat(c,r,m,extra){ var o={color:c,roughness:r==null?.85:r,metalness:m||0}; if(extra)for(var k in extra)o[k]=extra[k]; return new THREE.MeshStandardMaterial(o); }
+function mat(c,r,m,extra){ var o={color:c,roughness:r==null?.85:r,metalness:m||0,flatShading:true}; if(extra)for(var k in extra)o[k]=extra[k]; return new THREE.MeshStandardMaterial(o); }
 function floralTexture(){
   var c=document.createElement('canvas'); c.width=c.height=256; var x=c.getContext('2d');
   x.fillStyle='#23273d'; x.fillRect(0,0,256,256);
@@ -389,7 +397,7 @@ var MAT={
  ember: new THREE.MeshBasicMaterial({color:0xffca7a}),
  // Caveira da Morte: osso, manto e ferrugem
  bone: mat(0xe6ddc8,.62,.02), boneDark: mat(0xcfc3a6,.72,.02),
- cloak: new THREE.MeshStandardMaterial({color:0x0c0c10,roughness:.96,metalness:0,side:THREE.DoubleSide,envMapIntensity:.25}),
+ cloak: new THREE.MeshStandardMaterial({color:0x0c0c10,roughness:.96,metalness:0,side:THREE.DoubleSide,envMapIntensity:.25,flatShading:true}),
  rust: mat(0x74522f,.58,.65), rustDark: mat(0x4c3a26,.72,.4)
 };
 
@@ -403,13 +411,23 @@ scene.add(sun);
 var rim=new THREE.DirectionalLight(0x9db4ff,.35); rim.position.set(14,10,-20); scene.add(rim);
 var glow=new THREE.PointLight(0xffb85c,1.1,40,1.6); glow.position.set(0,7,-22); scene.add(glow);
 
-// textura de pedra do chão (canvas)
+// textura de pedra do chão (canvas) — PINTADA À MÃO: manchas de pincel com
+// variação artesanal, lajotas de traço tremido, nada de gradiente liso
 function stoneTexture(){
   var c=document.createElement('canvas'); c.width=c.height=512; var x=c.getContext('2d');
   x.fillStyle='#4c473e'; x.fillRect(0,0,512,512);
   for(var i=0;i<2600;i++){ x.fillStyle='rgba('+(30+Math.random()*60|0)+','+(28+Math.random()*52|0)+','+(22+Math.random()*40|0)+','+(Math.random()*.35)+')'; x.fillRect(Math.random()*512,Math.random()*512,3+Math.random()*8,3+Math.random()*8); }
+  // pinceladas: traços curtos e girados, em camadas de terra e ocre
+  for(var b=0;b<340;b++){
+    var bx=Math.random()*512, by=Math.random()*512, ba=Math.random()*Math.PI, bl=14+Math.random()*36;
+    var tones=['rgba(122,106,74,.20)','rgba(84,74,56,.22)','rgba(146,128,90,.16)','rgba(58,52,40,.20)','rgba(168,148,104,.12)'];
+    x.strokeStyle=tones[b%tones.length]; x.lineWidth=3+Math.random()*5; x.lineCap='round';
+    x.beginPath(); x.moveTo(bx,by); x.lineTo(bx+Math.cos(ba)*bl, by+Math.sin(ba)*bl*.6); x.stroke();
+  }
+  // lajotas de contorno tremido (linha quebrada em segmentos com desvio)
+  function wobblyLine(x0,y0,x1,y1){ x.beginPath(); x.moveTo(x0,y0); var seg=6; for(var s=1;s<=seg;s++){ var t=s/seg; x.lineTo(x0+(x1-x0)*t+(Math.random()*6-3), y0+(y1-y0)*t+(Math.random()*6-3)); } x.stroke(); }
   x.strokeStyle='rgba(20,18,14,.85)'; x.lineWidth=3;
-  for(var j=0;j<=4;j++){ x.beginPath();x.moveTo(j*128,0);x.lineTo(j*128,512);x.stroke(); x.beginPath();x.moveTo(0,j*128);x.lineTo(512,j*128);x.stroke(); }
+  for(var j=0;j<=4;j++){ wobblyLine(j*128,0,j*128,512); wobblyLine(0,j*128,512,j*128); }
   x.strokeStyle='rgba(0,0,0,.35)'; x.lineWidth=1;
   for(var k=0;k<14;k++){ x.beginPath(); var px=Math.random()*512,py=Math.random()*512; x.moveTo(px,py); x.lineTo(px+(Math.random()*70-35),py+(Math.random()*70-35)); x.stroke(); }
   var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(9,9); t.encoding=THREE.sRGBEncoding; return t;
@@ -526,7 +544,13 @@ function setPortalAura(on){
 }
 
 // partículas — brasas douradas flutuantes (sprite suave)
-function dotTexture(){ var c=document.createElement('canvas'); c.width=c.height=64; var x=c.getContext('2d'); var gr=x.createRadialGradient(32,32,2,32,32,30); gr.addColorStop(0,'rgba(255,225,160,1)'); gr.addColorStop(1,'rgba(255,225,160,0)'); x.fillStyle=gr; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); }
+function dotTexture(){ var c=document.createElement('canvas'); c.width=c.height=64; var x=c.getContext('2d'); // mancha de tinta irregular (partícula handmade, sem gradiente liso)
+  x.fillStyle='rgba(255,225,160,.95)'; x.beginPath();
+  for(var a=0;a<=12;a++){ var th=a/12*Math.PI*2, rr=15+Math.sin(a*2.7)*3.5+(a%3)*1.6; var px=32+Math.cos(th)*rr, py=32+Math.sin(th)*rr; if(a===0)x.moveTo(px,py); else x.lineTo(px,py); }
+  x.closePath(); x.fill();
+  x.fillStyle='rgba(255,240,200,.9)'; x.beginPath(); x.arc(29,29,7.5,0,Math.PI*2); x.fill();
+  x.fillStyle='rgba(255,225,160,.55)'; x.beginPath(); x.arc(45,20,2.6,0,Math.PI*2); x.fill(); x.beginPath(); x.arc(18,44,2.1,0,Math.PI*2); x.fill();
+  return new THREE.CanvasTexture(c); }
 var pGeo=new THREE.BufferGeometry(); var pCount=110; var pPos=new Float32Array(pCount*3); var pSpd=[]; // PERFORMANCE: brasas 260→110
 for(var pi=0;pi<pCount;pi++){ pPos[pi*3]=(Math.random()-.5)*60; pPos[pi*3+1]=Math.random()*12; pPos[pi*3+2]=(Math.random()-.5)*60; pSpd.push(.1+Math.random()*.35); }
 pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
@@ -716,22 +740,54 @@ armR.el.add(sword);
 // O feedback do ataque é só o Soulshot instantâneo no impacto (flash + partículas rápidas).
 
 // ============ SOULSHOT (Lineage 2) — texturas e FX de impacto ============
+// Texturas do Soulshot DESENHADAS À MÃO: mancha de tinta com rabiscos e
+// respingos (nada de brilho liso de gradiente) — a cor vem do material.
 function ssGlowTexture(){
   var c=document.createElement('canvas'); c.width=c.height=128; var x=c.getContext('2d');
-  var gr=x.createRadialGradient(64,64,2,64,64,62);
-  gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.25,'rgba(170,215,255,.85)');
-  gr.addColorStop(.6,'rgba(70,140,255,.35)'); gr.addColorStop(1,'rgba(40,100,255,0)');
-  x.fillStyle=gr; x.fillRect(0,0,128,128);
+  // núcleo: mancha irregular de tinta
+  x.fillStyle='rgba(255,255,255,.96)'; x.beginPath();
+  for(var a=0;a<=14;a++){ var th=a/14*Math.PI*2, rr=17+Math.sin(a*3.1)*4+(a%4)*1.8; var px=64+Math.cos(th)*rr, py=64+Math.sin(th)*rr; if(a===0)x.moveTo(px,py); else x.lineTo(px,py); }
+  x.closePath(); x.fill();
+  x.fillStyle='rgba(190,225,255,.55)'; x.beginPath();
+  for(var a2=0;a2<=14;a2++){ var th2=a2/14*Math.PI*2, rr2=27+Math.sin(a2*2.3+1)*5; var qx=64+Math.cos(th2)*rr2, qy=64+Math.sin(th2)*rr2; if(a2===0)x.moveTo(qx,qy); else x.lineTo(qx,qy); }
+  x.closePath(); x.fill();
+  // rabiscos radiantes: traços de pincel de comprimentos variados
+  x.lineCap='round';
+  for(var r=0;r<11;r++){
+    var ra=r/11*Math.PI*2+Math.sin(r*7)*.14, rl=30+((r*37)%23), rw=2.5+((r*13)%3);
+    x.strokeStyle='rgba(170,215,255,'+(.5+((r*29)%40)/100)+')'; x.lineWidth=rw;
+    x.beginPath(); x.moveTo(64+Math.cos(ra)*14,64+Math.sin(ra)*14); x.lineTo(64+Math.cos(ra)*rl,64+Math.sin(ra)*rl); x.stroke();
+  }
+  // respingos
+  x.fillStyle='rgba(200,230,255,.8)';
+  [[96,40,3],[30,88,2.4],[102,96,2],[44,26,1.8],[88,110,1.6]].forEach(function(s){ x.beginPath(); x.arc(s[0],s[1],s[2],0,Math.PI*2); x.fill(); });
   return new THREE.CanvasTexture(c);
 }
 function ssRingTexture(){
   var c=document.createElement('canvas'); c.width=c.height=128; var x=c.getContext('2d');
-  x.strokeStyle='rgba(190,225,255,1)'; x.lineWidth=7;
-  x.shadowColor='rgba(90,170,255,.9)'; x.shadowBlur=12;
-  x.beginPath(); x.arc(64,64,46,0,Math.PI*2); x.stroke();
-  x.strokeStyle='rgba(120,190,255,.6)'; x.lineWidth=3;
-  x.beginPath(); x.arc(64,64,55,0,Math.PI*2); x.stroke();
+  // anel TREMIDO desenhado à mão: raio ondulado + segundo traço falhado
+  function wobblyRing(rad,style,lw){ x.strokeStyle=style; x.lineWidth=lw; x.beginPath(); for(var a=0;a<=36;a++){ var th=a/36*Math.PI*2, rr=rad+Math.sin(th*3+rad)*2.4+Math.sin(th*7)*1.2; var px=64+Math.cos(th)*rr, py=64+Math.sin(th)*rr; if(a===0)x.moveTo(px,py); else x.lineTo(px,py); } x.closePath(); x.stroke(); }
+  x.shadowColor='rgba(90,170,255,.9)'; x.shadowBlur=10;
+  wobblyRing(45,'rgba(190,225,255,1)',6.5);
+  x.shadowBlur=0;
+  wobblyRing(54,'rgba(120,190,255,.55)',2.6);
+  wobblyRing(38,'rgba(220,240,255,.5)',2);
   return new THREE.CanvasTexture(c);
+}
+// mancha de tinta irregular para poças e rastros (borda de desenho, não círculo liso)
+var _handBlobTex=null;
+function handBlobTexture(){
+  if(_handBlobTex) return _handBlobTex;
+  var c=document.createElement('canvas'); c.width=c.height=128; var x=c.getContext('2d');
+  var gr=x.createRadialGradient(64,64,4,64,64,58);
+  gr.addColorStop(0,'rgba(255,255,255,.95)'); gr.addColorStop(.7,'rgba(255,255,255,.75)'); gr.addColorStop(1,'rgba(255,255,255,.28)');
+  x.fillStyle=gr; x.beginPath();
+  for(var a=0;a<=18;a++){ var th=a/18*Math.PI*2, rr=52+Math.sin(a*2.9)*6+Math.sin(a*5.3+1)*3.5; var px=64+Math.cos(th)*rr, py=64+Math.sin(th)*rr; if(a===0)x.moveTo(px,py); else x.lineTo(px,py); }
+  x.closePath(); x.fill();
+  x.fillStyle='rgba(255,255,255,.35)';
+  [[40,48,7],[86,74,5],[58,90,4]].forEach(function(s){ x.beginPath(); x.arc(s[0],s[1],s[2],0,Math.PI*2); x.fill(); });
+  _handBlobTex=new THREE.CanvasTexture(c);
+  return _handBlobTex;
 }
 // Pools pré-alocados (zero alocação por frame): flash, anel de choque, luz, faíscas e ossos
 var ssFlashT=0, boneT=0, boneChunkT=0;
@@ -810,7 +866,7 @@ footGlow.scale.set(1.15,.35,1); scene.add(footGlow);
 // EFEITO aplicado nos inimigos. Começa em GELO; os outros 6 são conquistados
 // nas cartas de afinidade da loja do círculo (e podem ser trocados lá).
 var ELEMENTS={
- gelo:   {name:'Gelo',   icon:'❄️', color:0x9fd8ff, css:'#9fd8ff'},
+ gelo:   {name:'Gelo',   icon:'❄️', color:0x59e3ff, css:'#59e3ff'},
  veneno: {name:'Veneno', icon:'🧪', color:0x7de05a, css:'#7de05a'},
  fogo:   {name:'Fogo',   icon:'🔥', color:0xff8a3c, css:'#ff8a3c'},
  ar:     {name:'Ar',     icon:'🌪️', color:0xf2f2ea, css:'#f2f2ea'},
@@ -853,7 +909,7 @@ var trailPatches=[];
 var trailGeo=new THREE.CircleGeometry(1.12,22);
 function spawnTrailPatch(x,z){
   if(trailPatches.length>=42){ var old=trailPatches.shift(); scene.remove(old.m); }
-  var mt=new THREE.MeshBasicMaterial({color:ELEMENTS[curElement].color,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  var mt=new THREE.MeshBasicMaterial({color:ELEMENTS[curElement].color,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,map:handBlobTexture()});
   var m=new THREE.Mesh(trailGeo,mt);
   m.rotation.x=-Math.PI/2;
   var onDais=Math.hypot(x,z)<6.4;
@@ -1032,6 +1088,7 @@ var CLIP_TS={}; CLIP_TS[CLIP.slash]=2.3; CLIP_TS[CLIP.thrust]=2.3; CLIP_TS[CLIP.
 CLIP_TS[CLIP.roll]=2.5; CLIP_TS[CLIP.dodgeL]=2.0; CLIP_TS[CLIP.dodgeR]=2.0; CLIP_TS[CLIP.hit]=2.2;
 function playClip(name,fade,once){
   var a=afroditeActions[name]; if(!a) return;
+  if(name!==CLIP.walk&&name!==CLIP.run) stopLocoBlend(); // saiu da locomoção: apaga o blend andar/correr
   if(afroditeCurrentName===name){
     if(!once) return;
     // one-shot já tocando: NÃO reinicia a cada frame — só (re)começa quando
@@ -1046,6 +1103,31 @@ function playClip(name,fade,once){
   else { a.setLoop(THREE.LoopRepeat,Infinity); a.clampWhenFinished=false; }
   a.fadeIn(f); a.play();
   afroditeCurrent=a; afroditeCurrentName=name;
+}
+// BLEND ANDAR↔CORRER (lapidação de animação): os dois clipes ficam ativos
+// juntos e o PESO de cada um segue a velocidade dela — nada de troca seca
+// entre Walk e Run. A entrada na locomoção faz cross-fade de 0,3s.
+var _locoK=0, _locoIn=0, _locoOn=false;
+function stopLocoBlend(){
+  if(!_locoOn) return; _locoOn=false;
+  var wA=afroditeActions[CLIP.walk], rA=afroditeActions[CLIP.run];
+  if(wA&&afroditeCurrent!==wA) wA.fadeOut(.18);
+  if(rA&&afroditeCurrent!==rA) rA.fadeOut(.18);
+}
+function blendLoco(dt){
+  var wA=afroditeActions[CLIP.walk], rA=afroditeActions[CLIP.run];
+  if(!wA||!rA){ playClip(P.speed>6.2?CLIP.run:CLIP.walk,.3); return; }
+  if(!_locoOn){
+    _locoOn=true; _locoIn=0;
+    if(afroditeCurrent&&afroditeCurrent!==wA&&afroditeCurrent!==rA) afroditeCurrent.fadeOut(.3);
+    [wA,rA].forEach(function(a){ a.enabled=true; a.setLoop(THREE.LoopRepeat,Infinity); a.clampWhenFinished=false; if(!a.isRunning()){ a.reset(); a.play(); } });
+  }
+  _locoIn=Math.min(1,_locoIn+dt/.3);
+  var k=Math.max(0,Math.min(1,(P.speed-5.0)/3.2)); // 4,7 = só andar · 8,4 = só correr
+  _locoK+=(k-_locoK)*Math.min(1,dt*6);
+  wA.setEffectiveWeight(_locoIn*(1-_locoK));
+  rA.setEffectiveWeight(_locoIn*_locoK);
+  afroditeCurrent=_locoK>.5?rA:wA; afroditeCurrentName=_locoK>.5?CLIP.run:CLIP.walk;
 }
 function stopClips(){
   if(afroditeCurrent){ afroditeCurrent.stop(); }
@@ -1392,25 +1474,25 @@ function animateAfrodite(dt,t){
   if(!afroditeMixer) return;
   var moving=P.speed>.2, run=P.speed>6.2;
   if(P.state==='dead'){
-    playClip(CLIP.death,.25,true);
+    playClip(CLIP.death,.3,true);
   } else if(P.state==='roll'){
-    playClip(P.rollClip||CLIP.roll,.08,true);
+    playClip(P.rollClip||CLIP.roll,.15,true);
   } else if(P.state==='charge'){
-    playClip(CLIP.guard,.2); // espada em guarda, aura crescendo ao redor dela
+    playClip(CLIP.guard,.3); // espada em guarda, aura crescendo ao redor dela
   } else if(P.state==='attack'){
-    playClip(P.atkClip||CLIP.slash,.13,true); // crossfade mais longo: sem corte seco entre clipes
+    playClip(P.atkClip||CLIP.slash,.2,true); // crossfade mais longo: sem corte seco entre clipes
     // acertos agendados por progresso do golpe (o combo acerta 3 vezes)
     var p=P.stateT/Math.max(.01,P.dur), sched=P.hitSched||[.45];
     while(P.hitsDone<sched.length&&p>=sched[P.hitsDone]){ P.hitsDone++; hitEnemies(P.hitDmg||34,P.kbMul||1); }
   } else if(P.state==='hit'){
-    playClip(CLIP.hit,.08,true);
+    playClip(CLIP.hit,.15,true);
   } else if(moving){
-    playClip(run?CLIP.run:CLIP.walk,.16);
+    blendLoco(dt); // andar e correr MISTURADOS pela velocidade (sem troca seca)
   } else {
     // parada: guarda de espada se houver sentinela perto, senão idle relaxado
     var near=false;
     for(var i=0;i<enemies.length;i++){ if(!enemies[i].dead&&Math.hypot(enemies[i].x-P.pos.x,enemies[i].z-P.pos.z)<7){ near=true; break; } }
-    playClip(near?CLIP.guard:CLIP.idle,.25);
+    playClip(near?CLIP.guard:CLIP.idle,.3);
   }
   afroditeMixer.update(dt);
   // ===== BRAÇO DO ESCUDO AMORRECIDO AO ANDAR/CORRER (Paladina) =====
@@ -1514,6 +1596,15 @@ function animateAfrodite(dt,t){
 // Esqueleto de manto negro rasgado: crânio branco-ósseo bem visível, órbitas
 // fundas com olhos vermelhos brilhantes, costelas de osso e foice enferrujada.
 // Mesma IA, mesma vida (100) e mesma estrutura de grupos das antigas Sentinelas.
+// MATERIAIS COMPARTILHADOS (skill performance-optimization): os materiais
+// básicos idênticos de todos os inimigos (olhos, presas, orbes, barras de
+// vida) nascem UMA vez e são reusados — sem material novo por inimigo, o que
+// corta trocas de estado/draw calls na horda. Só osso e manto seguem clonados
+// por inimigo (flash e cor de espécie são individuais).
+var _basicMatCache={};
+function basicMat(color){ if(!_basicMatCache[color]) _basicMatCache[color]=new THREE.MeshBasicMaterial({color:color}); return _basicMatCache[color]; }
+var hpBgMatShared=new THREE.MeshBasicMaterial({color:0x0a0a0a,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false});
+var hpFgMatShared=new THREE.MeshBasicMaterial({color:0xb8322a,side:THREE.DoubleSide,depthWrite:false});
 function makeSentinel(x,z,opts){
   opts=opts||{};
   var g=new THREE.Group();
@@ -1546,11 +1637,11 @@ function makeSentinel(x,z,opts){
   var jaw=new THREE.Mesh(new THREE.BoxGeometry(.125,.055,.115),boneMat);
   jaw.position.set(0,-.185,.035); skull.add(jaw);
   // órbitas fundas + olhos vermelhos brilhantes + maçãs do rosto
-  var sockMat=new THREE.MeshBasicMaterial({color:0x030303});
+  var sockMat=basicMat(0x030303);
   [-1,1].forEach(function(sd){
     var sock=new THREE.Mesh(new THREE.SphereGeometry(.044,10,8),sockMat);
     sock.position.set(.066*sd,.015,.152); sock.scale.set(1,1.15,.55); skull.add(sock);
-    var eye=new THREE.Mesh(new THREE.SphereGeometry(.020,8,8),new THREE.MeshBasicMaterial({color:0xff2a1a}));
+    var eye=new THREE.Mesh(new THREE.SphereGeometry(.020,8,8),basicMat(0xff2a1a));
     eye.position.set(.066*sd,.015,.168); skull.add(eye);
     var cheekB=new THREE.Mesh(new THREE.SphereGeometry(.030,8,8),boneMat);
     cheekB.position.set(.105*sd,-.075,.10); cheekB.scale.set(.7,.8,.7); skull.add(cheekB);
@@ -1598,8 +1689,8 @@ function makeSentinel(x,z,opts){
       boneMat.color.set(0xd8e8a8); cloakMat.color.set(0x1e4d2a);
       var dcTail=new THREE.Mesh(new THREE.ConeGeometry(.20,1.7,8),cloakMat); dcTail.position.set(0,.30,-.85); dcTail.rotation.x=-1.35; b.add(dcTail); // cauda longa de cobra
       var dcHood=new THREE.Mesh(new THREE.SphereGeometry(.34,12,9),cloakMat); dcHood.position.set(0,.06,-.13); dcHood.scale.set(1.3,1.0,.36); skull.add(dcHood); // CAPELO DE COBRA aberto atrás da cabeça — ela se lê como COBRA de longe, não como caveira
-      var dcTongue=new THREE.Mesh(new THREE.BoxGeometry(.03,.16,.015),new THREE.MeshBasicMaterial({color:0xff3b6b})); dcTongue.position.set(0,-.13,.26); dcTongue.rotation.x=.5; skull.add(dcTongue); // língua para fora
-      [-1,1].forEach(function(sd){ var dcFang=new THREE.Mesh(new THREE.ConeGeometry(.014,.07,5),new THREE.MeshBasicMaterial({color:0xf5f2df})); dcFang.position.set(.045*sd,-.16,.20); dcFang.rotation.x=Math.PI; skull.add(dcFang); });
+      var dcTongue=new THREE.Mesh(new THREE.BoxGeometry(.03,.16,.015),basicMat(0xff3b6b)); dcTongue.position.set(0,-.13,.26); dcTongue.rotation.x=.5; skull.add(dcTongue); // língua para fora
+      [-1,1].forEach(function(sd){ var dcFang=new THREE.Mesh(new THREE.ConeGeometry(.014,.07,5),basicMat(0xf5f2df)); dcFang.position.set(.045*sd,-.16,.20); dcFang.rotation.x=Math.PI; skull.add(dcFang); });
     } else if(species==='Harpia'||species==='Grifo'){
       cloakMat.color.set(0x4a3826); wings=[];
       [-1,1].forEach(function(sd){ var dcW=new THREE.Group(); dcW.position.set(.22*sd,1.74,-.05); var dcWm=new THREE.Mesh(new THREE.ConeGeometry(.30,1.3,6),new THREE.MeshStandardMaterial({color:0x6a5136,roughness:.9})); dcWm.rotation.z=sd*1.95; dcWm.scale.set(1,1,.26); dcW.add(dcWm); b.add(dcW); wings.push(dcW); });
@@ -1619,7 +1710,7 @@ function makeSentinel(x,z,opts){
       var dcCore=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:0xffca7a})); dcCore.position.set(0,1.38,.17); b.add(dcCore);
     } else if(species==='Sombra'){
       boneMat.color.set(0x3a3a46); cloakMat.color.set(0x07070c); cloakMat.transparent=true; cloakMat.opacity=.88;
-      var dcEye=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),new THREE.MeshBasicMaterial({color:0xb78cff})); dcEye.position.set(0,1.42,.17); b.add(dcEye);
+      var dcEye=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),basicMat(0xb78cff)); dcEye.position.set(0,1.42,.17); b.add(dcEye);
     } else if(species==='Fera'){
       boneMat.color.set(0xd8c4a0); cloakMat.color.set(0x5a4630);
       b.scale.y*=.8; b.scale.z*=1.18;
@@ -1629,25 +1720,25 @@ function makeSentinel(x,z,opts){
       boneMat.color.set(0xa8e063); cloakMat.color.set(0x2c4420);
       b.scale.multiplyScalar(.62);
       [-1,1].forEach(function(sd){ var dcEar2=new THREE.Mesh(new THREE.ConeGeometry(.09,.42,6),boneMat); dcEar2.position.set(.24*sd,.1,0); dcEar2.rotation.z=sd*1.25; skull.add(dcEar2); }); // orelhas pontudas GRANDES
-      for(var dcMk=-1;dcMk<=1;dcMk++){ var dcSpike=new THREE.Mesh(new THREE.ConeGeometry(.05,.24,5),new THREE.MeshBasicMaterial({color:0xe04fd8})); dcSpike.position.set(0,.26,-.10*dcMk); dcSpike.rotation.x=dcMk*.4; skull.add(dcSpike); } // moicano magenta: o GREMLIN se lê de longe, baixinho e travesso
+      for(var dcMk=-1;dcMk<=1;dcMk++){ var dcSpike=new THREE.Mesh(new THREE.ConeGeometry(.05,.24,5),basicMat(0xe04fd8)); dcSpike.position.set(0,.26,-.10*dcMk); dcSpike.rotation.x=dcMk*.4; skull.add(dcSpike); } // moicano magenta: o GREMLIN se lê de longe, baixinho e travesso
     } else if(species==='Esqueleto Arqueiro'){
       var dcBow=new THREE.Mesh(new THREE.TorusGeometry(.34,.02,6,14,Math.PI),MAT.leather); dcBow.position.set(0,-.1,.1); dcBow.rotation.z=Math.PI/2; armLa.hand.add(dcBow);
     } else if(species==='Esqueleto Mago'){
       cloakMat.color.set(0x241a3d); scythe.visible=false;
-      var dcStaff=new THREE.Group(); var dcSf=new THREE.Mesh(new THREE.CylinderGeometry(.016,.02,1.5,7),MAT.leather); dcSf.position.y=.45; dcStaff.add(dcSf); var dcOrb=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshBasicMaterial({color:0x9a6bff})); dcOrb.position.y=1.25; dcStaff.add(dcOrb); armRa.hand.add(dcStaff);
+      var dcStaff=new THREE.Group(); var dcSf=new THREE.Mesh(new THREE.CylinderGeometry(.016,.02,1.5,7),MAT.leather); dcSf.position.y=.45; dcStaff.add(dcSf); var dcOrb=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),basicMat(0x9a6bff)); dcOrb.position.y=1.25; dcStaff.add(dcOrb); armRa.hand.add(dcStaff);
     } else if(species==='Esqueleto Guerreiro'){
       scythe.visible=false;
       var dcSword=new THREE.Mesh(new THREE.BoxGeometry(.05,.85,.015),MAT.blade); dcSword.position.y=.55; armRa.hand.add(dcSword);
     } else if(species==='Ciclope'){
-      var dcEye2=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),new THREE.MeshBasicMaterial({color:0xff2a1a})); dcEye2.position.set(0,.06,.185); skull.add(dcEye2);
+      var dcEye2=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),basicMat(0xff2a1a)); dcEye2.position.set(0,.06,.185); skull.add(dcEye2);
     } else if(species==='Hidra'){
-      [-1,1].forEach(function(sd){ var dcNeck=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.62,7),boneMat); dcNeck.position.set(.34*sd,1.95,-.02); dcNeck.rotation.z=-.5*sd; b.add(dcNeck); var dcHead=new THREE.Mesh(new THREE.SphereGeometry(.115,12,10),boneMat); dcHead.position.set(.52*sd,2.22,-.02); b.add(dcHead); var dcEye3=new THREE.Mesh(new THREE.SphereGeometry(.02,8,6),new THREE.MeshBasicMaterial({color:0xff2a1a})); dcEye3.position.set(.52*sd,2.24,.09); b.add(dcEye3); });
+      [-1,1].forEach(function(sd){ var dcNeck=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.62,7),boneMat); dcNeck.position.set(.34*sd,1.95,-.02); dcNeck.rotation.z=-.5*sd; b.add(dcNeck); var dcHead=new THREE.Mesh(new THREE.SphereGeometry(.115,12,10),boneMat); dcHead.position.set(.52*sd,2.22,-.02); b.add(dcHead); var dcEye3=new THREE.Mesh(new THREE.SphereGeometry(.02,8,6),basicMat(0xff2a1a)); dcEye3.position.set(.52*sd,2.24,.09); b.add(dcEye3); });
     }
   }
   // barra de vida flutuante
-  var hpBg=new THREE.Mesh(new THREE.PlaneGeometry(.95,.11), new THREE.MeshBasicMaterial({color:0x0a0a0a,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false}));
+  var hpBg=new THREE.Mesh(new THREE.PlaneGeometry(.95,.11), hpBgMatShared);
   hpBg.position.y=2.42; b.add(hpBg);
-  var hpFg=new THREE.Mesh(new THREE.PlaneGeometry(.9,.07), new THREE.MeshBasicMaterial({color:0xb8322a,side:THREE.DoubleSide,depthWrite:false}));
+  var hpFg=new THREE.Mesh(new THREE.PlaneGeometry(.9,.07), hpFgMatShared);
   hpFg.position.set(0,2.42,.01); b.add(hpFg);
   g.position.set(x,0,z); scene.add(g);
   var baseHp=opts.hp||100;
@@ -1656,6 +1747,72 @@ function makeSentinel(x,z,opts){
   slowT:0,dotT:0,dotDps:0,dotKind:'',stunT:0,fxCd:0,riseT:0,dotAcc:0,isBoss:!!opts.boss,isZeus:!!opts.zeus,isGuardian:!!opts.guardian,isActBoss:!!opts.actBoss,kind:opts.kind||'bruto',species:species,def:opts.def||0,spdMax:(opts.spdMax||1.6)*1.35,shootCd:1.2+Math.random()*1.4,healCd:2+Math.random()*2,bossP2:false,specialMove:opts.move||'',wings:wings,displayName:opts.name||(species||'Caveira da Morte')};
 }
 var enemies=[];
+// ===== POOL DE INIMIGOS (skill performance-optimization) =====
+// Construir a Caveira inteira (dezenas de malhas) a cada nascimento da horda
+// era a maior alocação do jogo. Agora o inimigo morto e já invisível volta
+// para um pool por espécie/elite/chefe e é REUSADO com reset completo de
+// estado, cor e escala — pre-warm das espécies dos primeiros mapas no
+// carregamento. O contador e a fila de spawn não mudam: só a construção.
+var _mkSentinelOrig=makeSentinel;
+var enemyPool={}, enemyPoolTotal=0;
+function resetEnemyColors(e){
+  var bm=e.boneMat, cm=e.cloak?e.cloak.material:null, sp=e.species;
+  bm.color.copy(MAT.bone.color); bm.metalness=MAT.bone.metalness; bm.roughness=MAT.bone.roughness; bm.emissive.setRGB(0,0,0);
+  if(cm){ cm.color.copy(MAT.cloak.color); cm.transparent=false; cm.opacity=1; }
+  if(sp==='Serpente'){ bm.color.set(0xd8e8a8); if(cm)cm.color.set(0x1e4d2a); }
+  else if(sp==='Harpia'||sp==='Grifo'){ if(cm)cm.color.set(0x4a3826); }
+  else if(sp==='Hoplita'){ if(cm)cm.color.set(0x3a2c1c); }
+  else if(sp==='Autômato'){ bm.color.set(0xc09a58); bm.metalness=.85; bm.roughness=.35; if(cm)cm.color.set(0x4c3a26); }
+  else if(sp==='Brasa Viva'){ if(cm)cm.color.set(0x40160c); }
+  else if(sp==='Sombra'){ bm.color.set(0x3a3a46); if(cm){ cm.color.set(0x07070c); cm.transparent=true; cm.opacity=.88; } }
+  else if(sp==='Fera'){ bm.color.set(0xd8c4a0); if(cm)cm.color.set(0x5a4630); }
+  else if(sp==='Gremlin'){ bm.color.set(0xa8e063); if(cm)cm.color.set(0x2c4420); }
+  else if(sp==='Esqueleto Mago'){ if(cm)cm.color.set(0x241a3d); }
+}
+function resetPooledEnemy(e,x,z,opts){
+  for(var k in e){ if(!e._snapKeys[k]&&k!=='_poolKey'&&k!=='_baseBScale'&&k!=='_snapKeys') delete e[k]; } // some com campos que outros blocos penduraram na vida anterior
+  if(window.__miniboss===e) window.__miniboss=null;
+  e.x=x; e.z=z; e.hp=opts.hp||100; e.max=e.hp; e.dmg=opts.dmg||16; e.elite=!!opts.elite; e.xpVal=opts.xp||1;
+  e.state='idle'; e.t=Math.random()*2; e.atkT=0; e.hitDone=false; e.dead=false; e.flash=0;
+  e.walkPh=Math.random()*6; e.ph=Math.random()*6.28; e.spd=0; e.faceA=Math.atan2(0-x,10-z); e.armRX=0;
+  e.awake=false; e.grace=opts.grace!=null?opts.grace:0;
+  e.canStun=!!(opts.elite||opts.boss); e.stunCd=2.5+Math.random()*3; if(e.teleRing) e.teleRing.visible=false;
+  e.slowT=0; e.dotT=0; e.dotDps=0; e.dotKind=''; e.stunT=0; e.fxCd=0; e.riseT=0; e.dotAcc=0;
+  e.isBoss=!!opts.boss; e.isZeus=!!opts.zeus; e.isGuardian=!!opts.guardian; e.isActBoss=!!opts.actBoss;
+  e.kind=opts.kind||'bruto'; e.species=opts.species||''; e.def=opts.def||0; e.spdMax=(opts.spdMax||1.6)*1.35;
+  e.shootCd=1.2+Math.random()*1.4; e.healCd=2+Math.random()*2; e.bossP2=false; e.specialMove=opts.move||'';
+  e.displayName=opts.name||(e.species||'Caveira da Morte'); e.kbVx=0; e.kbVz=0;
+  e.g.visible=true; e.g.position.set(x,0,z); e.g.rotation.set(0,0,0);
+  e.b.scale.copy(e._baseBScale); e.b.rotation.set(0,0,0); e.b.position.set(0,0,0);
+  e.helm.rotation.set(0,0,0); e.hpFg.scale.set(1,1,1);
+  resetEnemyColors(e);
+  scene.add(e.g);
+}
+function recycleEnemy(e){
+  if(!e) return;
+  scene.remove(e.g);
+  if(e._poolKey&&enemyPoolTotal<48){ (enemyPool[e._poolKey]=enemyPool[e._poolKey]||[]).push(e); enemyPoolTotal++; }
+}
+makeSentinel=function(x,z,opts){
+  opts=opts||{};
+  var key=(opts.species||'')+'|'+(opts.elite?1:0)+'|'+(opts.boss?1:0);
+  var pool=enemyPool[key];
+  if(pool&&pool.length){ var re=pool.pop(); enemyPoolTotal--; resetPooledEnemy(re,x,z,opts); return re; }
+  var ne=_mkSentinelOrig(x,z,opts);
+  ne._poolKey=key; ne._baseBScale=ne.b.scale.clone();
+  var sk={}; Object.keys(ne).forEach(function(k){ sk[k]=1; }); ne._snapKeys=sk;
+  return ne;
+};
+(function(){ // pre-warm: genéricas + as duas espécies dos primeiros mapas
+  [['',2],['Serpente',3],['Gremlin',3]].forEach(function(pr){
+    for(var i=0;i<pr[1];i++){
+      var e=_mkSentinelOrig(0,0,{species:pr[0]}); scene.remove(e.g);
+      e._poolKey=pr[0]+'|0|0'; e._baseBScale=e.b.scale.clone();
+      var sk={}; Object.keys(e).forEach(function(k){ sk[k]=1; }); e._snapKeys=sk;
+      (enemyPool[e._poolKey]=enemyPool[e._poolKey]||[]).push(e); enemyPoolTotal++;
+    }
+  });
+})();
 var souls=0, foesLeft=0;
 // ===== MEGABONK STATE =====
 var gamePaused=false, runLevel=1, runXP=0, runXPNext=5, runKills=0, runTime=0, spawnTimer=0, itemTimer=5, eliteTimer=22;
@@ -1677,6 +1834,7 @@ var P={ hp:100, hpMax:100, st:100, stMax:100, stDelay:0, exhausted:false,
   hurtT:0, wallT:0, vooReturnT:0, vooPos:null, dodgeCh:0.05,
   spinDash:false, spinDashId:0, spirit:false, lbWall:false };
 var camYaw=Math.PI, camPitch=.32, shake=0, hitstop=0, slowmo=1;
+var A11Y={shake:1, reduceFlash:false}; var _shakeT=0; window.A11Y=A11Y; // acessibilidade (Ajuda): força do tremor 0–1 e reduzir flashes
 var keys={};
 var joyVec={x:0,y:0,active:false};
 var runHeld=false, runTouch=false;
@@ -2079,17 +2237,44 @@ function bossDropCheck(e){
 }
 // ===== PROJÉTEIS TELEGUIDADOS (Maga) — sem linha de visão: atravessam obstáculos =====
 var projs=[], healToastT=0;
+// ===== PROJÉTEIS EM POOL (skill performance-optimization) =====
+// Nada de Group/Mesh/Material novos por tiro: os projéteis nascem de pools
+// pré-aquecidos, com geometria compartilhada; ao morrer, voltam invisíveis
+// para o pool. Assinatura e comportamento idênticos aos de antes.
+var projGeoN=new THREE.SphereGeometry(.10,12,10), projGeoB=new THREE.SphereGeometry(.16,12,10), eprojGeo=new THREE.SphereGeometry(.09,10,8);
+var projPool=[], eprojPool=[];
+function buildProjEntry(){
+  var g=new THREE.Group();
+  var coreN=new THREE.Mesh(projGeoN, new THREE.MeshBasicMaterial({color:0xffffff})); g.add(coreN);
+  var coreB=new THREE.Mesh(projGeoB, new THREE.MeshBasicMaterial({color:0xffffff})); coreB.visible=false; g.add(coreB);
+  var spr=new THREE.Sprite(new THREE.SpriteMaterial({map:ssGlowTexture(),color:0xffffff,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
+  spr.scale.set(.95,.95,1); g.add(spr);
+  g.visible=false; scene.add(g);
+  return {g:g,coreN:coreN,coreB:coreB,spr:spr,free:true};
+}
+function buildEProjEntry(){
+  var g=new THREE.Group();
+  var core=new THREE.Mesh(eprojGeo, new THREE.MeshBasicMaterial({color:0xffffff})); g.add(core);
+  var spr=new THREE.Sprite(new THREE.SpriteMaterial({map:ssGlowTexture(),color:0xffffff,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));
+  spr.scale.set(.85,.85,1); g.add(spr);
+  g.visible=false; scene.add(g);
+  return {g:g,core:core,spr:spr,free:true};
+}
+function acquireProj(){ for(var i=0;i<projPool.length;i++) if(projPool[i].free){ projPool[i].free=false; if(!projPool[i].g.parent) scene.add(projPool[i].g); return projPool[i]; } if(projPool.length<30){ var e=buildProjEntry(); e.free=false; projPool.push(e); return e; } return null; }
+function acquireEProj(){ for(var i=0;i<eprojPool.length;i++) if(eprojPool[i].free){ eprojPool[i].free=false; if(!eprojPool[i].g.parent) scene.add(eprojPool[i].g); return eprojPool[i]; } if(eprojPool.length<30){ var e=buildEProjEntry(); e.free=false; eprojPool.push(e); return e; } return null; }
+function releaseProj(pr){ if(pr&&pr._en){ pr._en.free=true; pr._en.g.visible=false; } }
+function releaseEProj(pr){ if(pr&&pr._en){ pr._en.free=true; pr._en.g.visible=false; } }
+for(var pwi=0;pwi<10;pwi++) projPool.push(buildProjEntry()); // pre-warm
+for(var pwe=0;pwe<8;pwe++) eprojPool.push(buildEProjEntry());
 function spawnProjectile(target,dmg,opts){
   opts=opts||{};
+  var en=acquireProj(); if(!en) return;
   var col=(opts.color!=null)?opts.color:0xff6b9a;
-  var g=new THREE.Group();
-  var core=new THREE.Mesh(new THREE.SphereGeometry(opts.big?.16:.10,12,10), new THREE.MeshBasicMaterial({color:col}));
-  g.add(core);
-  var spr=new THREE.Sprite(new THREE.SpriteMaterial({map:ssGlowTexture(),color:col,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
-  var ss=opts.big?1.6:.95; spr.scale.set(ss,ss,1); g.add(spr);
-  g.position.set(P.pos.x,P.pos.y+.45,P.pos.z);
-  scene.add(g);
-  projs.push({g:g,target:target,dmg:dmg,life:2.4,big:!!opts.big,vx:Math.sin(P.heading),vy:0,vz:Math.cos(P.heading)});
+  en.coreN.visible=!opts.big; en.coreB.visible=!!opts.big;
+  en.coreN.material.color.setHex(col); en.coreB.material.color.setHex(col); en.spr.material.color.setHex(col);
+  var ss=opts.big?1.6:.95; en.spr.scale.set(ss,ss,1);
+  en.g.position.set(P.pos.x,P.pos.y+.45,P.pos.z); en.g.visible=true;
+  projs.push({g:en.g,target:target,dmg:dmg,life:2.4,big:!!opts.big,vx:Math.sin(P.heading),vy:0,vz:Math.cos(P.heading),_en:en});
 }
 function updateProjectiles(dt){
   for(var i=projs.length-1;i>=0;i--){
@@ -2101,25 +2286,23 @@ function updateProjectiles(dt){
       var d=Math.hypot(dx,dy,dz)||1;
       pr.vx=dx/d; pr.vy=dy/d; pr.vz=dz/d;
       pr.g.position.x+=pr.vx*spd; pr.g.position.y+=pr.vy*spd; pr.g.position.z+=pr.vz*spd;
-      if(d<.85){ damageEnemy(tgt, pr.dmg, pr.vx*.35, pr.vz*.35); spawnSoulBurst(tgt.x,1.3,tgt.z, pr.big?1.9:1.1); sHit(); sSoulshot(); scene.remove(pr.g); projs.splice(i,1); continue; }
+      if(d<.85){ damageEnemy(tgt, pr.dmg, pr.vx*.35, pr.vz*.35); spawnSoulBurst(tgt.x,1.3,tgt.z, pr.big?1.9:1.1); sHit(); sSoulshot(); releaseProj(pr); projs.splice(i,1); continue; }
     } else {
       pr.g.position.x+=pr.vx*spd; pr.g.position.y+=pr.vy*spd; pr.g.position.z+=pr.vz*spd;
     }
-    if(pr.life<=0){ scene.remove(pr.g); projs.splice(i,1); }
+    if(pr.life<=0){ releaseProj(pr); projs.splice(i,1); }
   }
 }
 // ===== PROJÉTEIS INIMIGOS (Atirador e Conjurador): tiro lento e visível,
 // dá para desviar andando ou rolar; a Muralha frontal bloqueia via hurtPlayer =====
 var eprojs=[];
 function spawnEProj(e,dmg){
+  var en=acquireEProj(); if(!en) return;
   var col= e.kind==='conjurador'? 0x9dff6b : 0xffa63e;
-  var g=new THREE.Group();
-  var core=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8), new THREE.MeshBasicMaterial({color:col})); g.add(core);
-  var spr=new THREE.Sprite(new THREE.SpriteMaterial({map:ssGlowTexture(),color:col,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false})); spr.scale.set(.85,.85,1); g.add(spr);
-  g.position.set(e.x,1.35,e.z);
+  en.core.material.color.setHex(col); en.spr.material.color.setHex(col);
+  en.g.position.set(e.x,1.35,e.z); en.g.visible=true;
   var dx=P.pos.x-e.x, dz=P.pos.z-e.z, dd=Math.hypot(dx,dz)||1;
-  scene.add(g);
-  eprojs.push({g:g, vx:dx/dd*9.5, vz:dz/dd*9.5, dmg:dmg, src:e, life:3});
+  eprojs.push({g:en.g, vx:dx/dd*9.5, vz:dz/dd*9.5, dmg:dmg, src:e, life:3, _en:en});
   tone(620,.16,'square',.05,240);
 }
 function updateEProjs(dt){
@@ -2127,11 +2310,11 @@ function updateEProjs(dt){
     var pr=eprojs[i]; pr.life-=dt;
     pr.g.position.x+=pr.vx*dt; pr.g.position.z+=pr.vz*dt; pr.g.position.y=1.25+Math.sin(pr.life*9)*.08;
     var d=Math.hypot(P.pos.x-pr.g.position.x, P.pos.z-pr.g.position.z);
-    if(d<0.85&&P.jumpH<0.9){ hurtPlayer(pr.dmg, pr.src); scene.remove(pr.g); eprojs.splice(i,1); continue; }
-    if(pr.life<=0){ scene.remove(pr.g); eprojs.splice(i,1); }
+    if(d<0.85&&P.jumpH<0.9){ hurtPlayer(pr.dmg, pr.src); releaseEProj(pr); eprojs.splice(i,1); continue; }
+    if(pr.life<=0){ releaseEProj(pr); eprojs.splice(i,1); }
   }
 }
-function clearEProjs(){ eprojs.forEach(function(pr){ scene.remove(pr.g); }); eprojs=[]; }
+function clearEProjs(){ eprojs.forEach(function(pr){ releaseEProj(pr); }); eprojs=[]; }
 // ===== MURALHA DO AMOR (Paladina): escudo translúcido à frente dela =====
 var wallMesh=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,1.9,18,1,true,-0.55,1.1), new THREE.MeshBasicMaterial({color:0xffd98f,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
 wallMesh.visible=false; scene.add(wallMesh);
@@ -2329,7 +2512,7 @@ function updateAllies(dt,t){
     }
   }
 }
-function clearEnemies(){ enemies.forEach(function(e){ scene.remove(e.g); }); enemies=[]; clearEProjs(); }
+function clearEnemies(){ enemies.forEach(function(e){ recycleEnemy(e); }); enemies=[]; clearEProjs(); }
 function clearItems(){ groundItems.forEach(function(it){ scene.remove(it.g); }); groundItems=[]; }
 function resetGame(){
   P.hpMax=100; P.hp=100; P.stMax=100; P.st=100; P.exhausted=false; P.pos.set(0,.98,13); P.heading=Math.PI; P.state='idle'; P.stateT=0; P.combo=0; P.hitsDone=0; P.chargeT=0; P.chainId=0; P.chargedFx=false; chargeLevel=0; P.jumpH=0; P.vy=0; P.postRollT=0; P.special=false; P.queuedSpecial=false; P.holdT=0; P.dashLeft=0; P.spinDash=false; P.spirit=false; rollHeld=false; rollPending=false;
@@ -2346,7 +2529,7 @@ function resetGame(){
   P.lbWall=false; ltHeld=false; ltUsed=false; ltHoldT=0; rollHeld=false; rollPending=false;
   formState=freshFormState(); // XP/nível das 4 formas zerados na run nova
   runLevel=1; runXP=0; runXPNext=xpForLevel(1);
-  projs.forEach(function(pr){ scene.remove(pr.g); }); projs=[];
+  for(var rpi=0;rpi<projs.length;rpi++) releaseProj(projs[rpi]); projs=[];
   if(wallMesh) wallMesh.visible=false;
   applyClass(); // aplica atributos/velocidades da classe, equipa a habilidade dela no Y e troca a arma visível
   // progressão nova: dificuldade escolhida, Ato I, Mapa 1, Fase 1
@@ -2441,7 +2624,7 @@ function collectItem(idx){
   else if(it.type==='soul'){ souls+=80; gainXP(2); showPickup('+XP +Almas','#8ec9ff'); }
   else if(it.type==='shield'){ buffShieldT=10; showPickup('Escudo 10s','#ffd76a'); updateBuffUI(); }
   else if(it.type==='damage'){ buffDmgT=12; showPickup('+Dano 12s','#ffb36b'); updateBuffUI(); }
-  else if(it.type==='bau'){ showPickup('🧰 Baú aberto!','#ffd76a'); tone(520,.25,'sine',.12,1040); if(gear.pieces<10) gainSetPiece(); else tryEnchant(); }
+  else if(it.type==='bau'){ tone(520,.25,'sine',.12,1040); if(window.__phaseReplay){ souls+=150; showPickup('🧰 Baú aberto: +150 almas','#ffd76a'); } else { showPickup('🧰 Baú aberto!','#ffd76a'); if(gear.pieces<10) gainSetPiece(); else tryEnchant(); } }
   updateHUD();
   scene.remove(it.g); groundItems.splice(idx,1);
 }
@@ -2928,7 +3111,7 @@ function hitEnemies(dmg,kb){
     P.hp=Math.min(P.hpMax,P.hp+hl);
     if(healToastT<=0){ showPickup('🕊️ +'+hl+' de cura','#a8ffc9'); healToastT=2.2; }
   }
-  if(any){ hitstop=P.chargedFx?.16:.075; shake=Math.max(shake,P.chargedFx?.55:.22); gpVibrate(.3,.12,70); }
+  if(any){ triggerHitStop((isCrit||P.chargedFx||P.spirit)?.12:.05); shake=Math.max(shake,P.chargedFx?.55:.22); gpVibrate(.3,.12,70); }
   return any;
 }
 
@@ -3193,6 +3376,12 @@ function animateEnemy(e,dt,t){
 }
 
 // ============ LOOP ============
+// HIT-STOP (skill game-feel): o freeze restaura em TEMPO REAL (relógio de
+// parede, nunca o dt escalado) e só a chamada MAIS RECENTE manda — dois
+// impactos a 30ms um do outro não deixam o primeiro restaurar no meio do
+// segundo. Tiers: golpe normal 0,05s · crítico/carregado 0,12s · chefe 0,14s.
+var _hsEnd=0;
+function triggerHitStop(dur){ _hsEnd=performance.now()+dur*1000; if(hitstop<=0) hitstop=0.001; }
 var clock=new THREE.Clock();
 var bossTarget=null;
 var _camV=new THREE.Vector3(); // reutilizado pela câmera: sem alocação por frame
@@ -3203,7 +3392,7 @@ function loop(){
   requestAnimationFrame(loop);
   var rawDt=Math.min(clock.getDelta(),.05);
   var dt=rawDt*slowmo;
-  if(hitstop>0){ hitstop-=rawDt; dt*=.06; }
+  if(hitstop>0){ if(_hsEnd>0){ if(performance.now()>=_hsEnd){ hitstop=0; _hsEnd=0; } else dt*=.06; } else { hitstop-=rawDt; dt*=.06; } }
   var t=clock.elapsedTime;
   try{
     pollGamepad(rawDt); // controle é lido TODO frame (menus, pausa e jogo), não só no evento de conexão
@@ -3250,7 +3439,7 @@ function loop(){
         setTimeout(showWinScreen,1200);
       }
       // limpa caveiras mortas já invisíveis
-      for(var ci=enemies.length-1;ci>=0;ci--){ if(enemies[ci].dead && !enemies[ci].g.visible){ scene.remove(enemies[ci].g); enemies.splice(ci,1); } }
+      for(var ci=enemies.length-1;ci>=0;ci--){ if(enemies[ci].dead && !enemies[ci].g.visible){ recycleEnemy(enemies[ci]); enemies.splice(ci,1); } }
       // estamina
       P.stDelay-=dt;
       var running=false;
@@ -3442,12 +3631,20 @@ function loop(){
     var cz=P.pos.z - Math.cos(camYaw)*Math.cos(camPitch)*5.4 - Math.sin(camYaw)*.75;
     var cy=P.pos.y + (window.__elevH||0) + Math.sin(camPitch)*5.4 + .6; // a câmera acompanha a subida do elevador pelo canal dela, não pelo pulo
     if(cy<.55)cy=.55;
-    shake=Math.max(0,shake-rawDt*1.6);
-    var shx=(Math.random()-.5)*shake*.14, shy=(Math.random()-.5)*shake*.14;
+    // SHAKE POR TRAUMA (skill game-feel): shake = trauma², decaindo em tempo
+    // REAL (rawDt) para a câmera não congelar torta durante o hit-stop; senos
+    // somados em frequências desencontradas (nada de aleatório por frame, que
+    // vibra como estática). Move SÓ o offset da câmera — o corpo dela e a
+    // colisão nunca são tocados. Força vem das opções de acessibilidade.
+    shake=Math.max(0,shake-rawDt*1.35);
+    _shakeT+=rawDt*30;
+    var _shA=shake*shake*A11Y.shake;
+    var shx=(Math.sin(_shakeT*1.7)+Math.sin(_shakeT*2.9)*.6)*.085*_shA, shy=(Math.sin(_shakeT*2.3+1.3)+Math.sin(_shakeT*3.7)*.6)*.07*_shA;
     _camV.set(cx,cy,cz);
     camera.position.lerp(_camV, started?Math.min(1,rawDt*7):1);
     camera.position.x+=shx; camera.position.y+=shy;
     camera.lookAt(P.pos.x+Math.sin(camYaw)*1.2, P.pos.y+(window.__elevH||0)+.55, P.pos.z+Math.cos(camYaw)*1.2);
+    if(_shA>0.001) camera.rotation.z+=Math.sin(_shakeT*1.1)*.022*_shA; // rolamento sutil do trauma
     // segue suavemente atrás ao andar (souls: câmera livre, leve recentralização ao correr)
     renderer.render(scene,camera);
     }
@@ -4054,6 +4251,7 @@ function enterArrival(){
   loopShow('🏰 Você chegou ao '+curMapDef().name,'Saia do castelo para iniciar a jornada.');
   showPickup('🏰 Saia do castelo para iniciar a jornada','#ffe9a8');
 }
+window.__enterArrival=enterArrival; // menu de pausa → voltar de fase (bloco final)
 var _origReset=resetGame;
 resetGame=function(){ _origReset(); enterArrival(); };
 var _origAdvance=advanceProgression;
@@ -4586,7 +4784,7 @@ var venomProjs=[], puddles=[];
 window.__venomPuddles=puddles;
 function makePuddle(x,z){
   if(puddles.length>=8){ var old=puddles.shift(); scene.remove(old.m); }
-  var m=new THREE.Mesh(new THREE.CircleGeometry(1.9,20), new THREE.MeshBasicMaterial({color:0x59d13d,transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide}));
+  var m=new THREE.Mesh(new THREE.CircleGeometry(1.9,20), new THREE.MeshBasicMaterial({color:0x59d13d,transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide,map:handBlobTexture()}));
   m.rotation.x=-Math.PI/2; m.position.set(x,groundY(x,z)+0.03,z); scene.add(m);
   var ring=new THREE.Mesh(new THREE.RingGeometry(1.75,1.95,24), new THREE.MeshBasicMaterial({color:0xb9ff8a,transparent:true,opacity:.65,depthWrite:false,side:THREE.DoubleSide}));
   ring.rotation.x=-Math.PI/2; ring.position.set(x,groundY(x,z)+0.045,z); scene.add(ring);
@@ -4906,6 +5104,9 @@ var glyphHudEl=document.createElement('div');
 glyphHudEl.style.cssText='position:fixed;left:16px;bottom:118px;z-index:6;pointer-events:none;display:none;font-size:12.5px;color:#ff9ec4;text-shadow:0 1px 6px #000;background:rgba(0,0,0,.48);border:1px solid rgba(255,110,154,.55);padding:6px 10px';
 document.body.appendChild(glyphHudEl);
 window.__scenHud=glyphHudEl;
+window.__scenProps=function(){ return props; }; // legibilidade dos elementos do chão (bloco final)
+window.__dynZones=function(){ return dynZones; };
+window.__playerPuddle=playerPuddle;
 
 function spot(minR,maxR){
   for(var i=0;i<14;i++){
@@ -5160,9 +5361,9 @@ updateEProjs=function(dt){
     var pr=eprojs[i], px=pr.g.position.x, pz=pr.g.position.z, done=false;
     for(var j=0;j<props.length;j++){
       var p=props[j]; if(p.dead) continue;
-      if(p.kind==='cavalo'&&Math.hypot(px-p.x,pz-p.z)<1.9){ scene.remove(pr.g); eprojs.splice(i,1); showPickup('🐴 O cavalo bloqueou o projétil!','#ffe9a8'); tone(300,.12,'triangle',.1,500); done=true; break; }
+      if(p.kind==='cavalo'&&Math.hypot(px-p.x,pz-p.z)<1.9){ releaseEProj(pr); eprojs.splice(i,1); showPickup('🐴 O cavalo bloqueou o projétil!','#ffe9a8'); tone(300,.12,'triangle',.1,500); done=true; break; }
       if(p.zone==='espelho'&&Math.hypot(px-p.x,pz-p.z)<1.6){
-        scene.remove(pr.g); eprojs.splice(i,1);
+        releaseEProj(pr); eprojs.splice(i,1);
         var best=null,bd=7;
         enemies.forEach(function(e){ if(!e.dead){ var d=Math.hypot(e.x-p.x,e.z-p.z); if(d<bd){ bd=d; best=e; } } });
         if(best){ damageEnemy(best, pr.dmg||10, (best.x-p.x)*.3, (best.z-p.z)*.3); spawnSoulBurst(best.x,1.3,best.z,1.2); }
@@ -6204,7 +6405,7 @@ setInterval(function(){
   if(changed) renderSkills();
   if(!started||gameOver||gamePaused) return;
   if(P._veuPaixao){
-    for(var i=eprojs.length-1;i>=0;i--){ var pr=eprojs[i]; if(Math.hypot(pr.g.position.x-P.pos.x,pr.g.position.z-P.pos.z)<2.1){ scene.remove(pr.g); eprojs.splice(i,1); spawnSoulshot(P.pos.x,P.pos.y+.4,P.pos.z); sClang(); } }
+    for(var i=eprojs.length-1;i>=0;i--){ var pr=eprojs[i]; if(Math.hypot(pr.g.position.x-P.pos.x,pr.g.position.z-P.pos.z)<2.1){ releaseEProj(pr); eprojs.splice(i,1); spawnSoulshot(P.pos.x,P.pos.y+.4,P.pos.z); sClang(); } }
     var burn=Math.max(2,Math.round(3*lvlMul('veupaixao')));
     enemies.forEach(function(e){ if(!e.dead&&Math.hypot(e.x-P.pos.x,e.z-P.pos.z)<2.0){ dotDamage(e,burn); e.dotT=Math.max(e.dotT,1); e.dotDps=Math.max(e.dotDps,6); e.dotKind='fogo'; } });
   }
@@ -6498,6 +6699,9 @@ function openDrop(dr){
   else if(def.kind==='almas'){ souls+=150; showPickup('✨ +150 almas!','#ffe9a8'); }
   else if(def.kind==='escudo'){ buffShieldT=Math.max(buffShieldT,10); showPickup('🛡️ Escudo por 10s!','#ffd76a'); updateBuffUI(); }
   else if(def.kind==='dano'){ buffDmgT=Math.max(buffDmgT,12); showPickup('⚔️ +Dano por 12s!','#ffb36b'); updateBuffUI(); }
+  else if(window.__phaseReplay){ // baú em fase já limpa: só almas, sem item
+    souls+=150; showPickup('🎁 BAÚ DO CÉU: +150 almas','#ffc2d4');
+  }
   else { // baú: almas + item + um bônus junto
     souls+=220; spawnItem();
     if(Math.random()<0.5){ P.hp=Math.min(P.hpMax,P.hp+25); showPickup('🎁 BAÚ DO CÉU: +220 almas, um item e +25 de vida!','#ffc2d4'); }
@@ -6533,6 +6737,470 @@ setInterval(function(){
   }
 },120);
 // FIM DO BLOCO INVERSÃO/CÉU
+})();
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap');
+/* ===== DIREÇÃO DE ARTE HANDMADE: tinta, pergaminho e borda desenhada ===== */
+body{font-family:'Patrick Hand','Segoe UI',sans-serif}
+.card h1,#helpCard h2{font-family:'Caveat',cursive;letter-spacing:.06em}
+#startScreen h1{letter-spacing:.05em}
+.btn,.selbtn,.class-btn,.up-card{border-width:2px;border-radius:16px 4px 18px 5px/5px 18px 4px 16px}
+.overlay .card,#helpCard{background:radial-gradient(rgba(201,168,106,.07) 1px,transparent 1.5px) 0 0/7px 7px,radial-gradient(rgba(0,0,0,.28) 1px,transparent 1.5px) 3px 4px/9px 9px,linear-gradient(160deg,#251d12,#171208 72%);border:2px solid rgba(201,168,106,.85);box-shadow:inset 0 0 0 3px rgba(23,18,10,.92),inset 0 0 0 5px rgba(201,168,106,.32),0 12px 42px rgba(0,0,0,.62);padding:22px 18px}
+#helpCard{border-radius:20px 6px 22px 7px/7px 22px 6px 20px}
+.tbtn{border-width:2px;border-radius:47% 53% 52% 48%/55% 48% 52% 45%}
+#joy{border-width:2px;border-radius:48% 52% 51% 49%/52% 49% 51% 48%}
+#btnHelp{border-width:2px;border-radius:48% 52% 55% 45%/52% 47% 53% 48%}
+.bar-wrap{border:2px solid rgba(22,16,9,.92);border-radius:7px 3px 8px 3px/3px 8px 3px 7px}
+#journeyMap{border-width:2px;border-radius:14px 4px 16px 5px/5px 16px 4px 14px}
+.jnode{border-width:2.5px}
+#btnPauseMenu{position:fixed;right:10px;top:188px;z-index:12;width:46px;height:46px;display:none;align-items:center;justify-content:center;font-size:19px;color:#ffe9a8;background:rgba(16,12,7,.72);border:2px solid rgba(201,168,106,.8);border-radius:48% 52% 55% 45%/52% 47% 53% 48%;cursor:pointer;pointer-events:auto}
+body.playing #btnPauseMenu{display:flex}
+.pmOverlay{position:fixed;inset:0;z-index:35;display:none;align-items:center;justify-content:center;background:rgba(5,4,3,.78);padding:16px}
+.pmCard{text-align:center;max-width:400px;width:100%;background:radial-gradient(rgba(201,168,106,.07) 1px,transparent 1.5px) 0 0/7px 7px,linear-gradient(160deg,#251d12,#171208 72%);border:2px solid rgba(201,168,106,.85);border-radius:20px 6px 22px 7px/7px 22px 6px 20px;box-shadow:inset 0 0 0 3px rgba(23,18,10,.92),inset 0 0 0 5px rgba(201,168,106,.32),0 12px 42px rgba(0,0,0,.62);padding:24px 20px}
+.pmTitle{font-family:'Caveat',cursive;font-size:44px;color:#ece1c2;margin:0 0 14px}
+.pmBtn{display:block;width:100%;margin:10px 0;padding:15px 10px;font-family:inherit;font-size:21px;color:#ece1c2;background:rgba(0,0,0,.35);border:2px solid rgba(201,168,106,.75);border-radius:16px 4px 18px 5px/5px 18px 4px 16px;cursor:pointer;pointer-events:auto}
+.pmBtn:active{background:rgba(201,168,106,.22)}
+.pmNav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0;color:#ece1c2;font-size:17px}
+.pmNav button{width:44px;height:44px;font-size:20px;color:#ffe9a8;background:rgba(0,0,0,.35);border:2px solid rgba(201,168,106,.7);border-radius:48% 52% 55% 45%/52% 47% 53% 48%;cursor:pointer;pointer-events:auto}
+.pmNav button:disabled{opacity:.3}
+.phGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.phDot{height:52px;font-family:inherit;font-size:19px;color:#cfe8c2;background:rgba(90,160,80,.16);border:2px solid rgba(140,220,120,.6);border-radius:45% 55% 52% 48%/55% 48% 52% 45%;cursor:pointer;pointer-events:auto}
+.phDot.cur{background:#5da24e;color:#fff;border-color:#ffe9a8;box-shadow:0 0 12px rgba(255,217,143,.55)}
+.phDot.lock{opacity:.32;color:#9a8f74;border-color:rgba(154,143,116,.5);background:rgba(0,0,0,.3);cursor:default}
+.pmSmall{font-size:13.5px;color:#cbbfa2;margin-top:8px}
+</style>
+<script>
+// =============================================================
+// BLOCO FINAL — LAPIDAÇÃO (skills awesome-gamedev aplicadas):
+// game feel (hit-stop por tier, trauma, squash & stretch, knockback),
+// performance (pools), animações (idle/telegraph por espécie),
+// ambientação por Ato, legibilidade dos elementos do chão,
+// menu de pausa minimalista + VOLTAR DE FASE, acessibilidade.
+// Só embrulha funções globais — o contador NÃO é tocado.
+// =============================================================
+(function(){
+'use strict';
+var spawnFloatG=window.__spawnFloat||function(){};
+window.__game={scene:scene,camera:camera,renderer:renderer}; // probe (skill threejs-gltf-loading)
+window.__afroditeMixer=function(){ return afroditeMixer; };
+
+// ---------- acessibilidade (Ajuda) ----------
+try{
+  var aS=document.getElementById('a11yShake'), aSV=document.getElementById('a11yShakeVal'), aF=document.getElementById('a11yFlash');
+  if(aS) aS.addEventListener('input',function(){ A11Y.shake=aS.value/100; if(aSV) aSV.textContent=aS.value+'%'; });
+  if(aF) aF.addEventListener('change',function(){ A11Y.reduceFlash=aF.checked; });
+}catch(e){}
+
+// ---------- reduzir flashes: clarões e véu de dano mais suaves ----------
+try{
+  var _hmSS=spawnSoulshot;
+  spawnSoulshot=function(x,y,z){ _hmSS(x,y,z); if(A11Y.reduceFlash){ ssFlash.material.opacity=.45; spkMat.opacity=.5; } };
+  var _hmSB=spawnSoulBurst;
+  spawnSoulBurst=function(x,y,z,big){ _hmSB(x,y,z,big); if(A11Y.reduceFlash){ ssBurst.material.opacity=.5; ssCore.material.opacity=.45; } };
+  var _hmHurt=hurtPlayer;
+  hurtPlayer=function(dmg,src,opts){ _hmHurt(dmg,src,opts); if(A11Y.reduceFlash){ var h=document.getElementById('hurt'); if(h&&h.style.opacity&&h.style.opacity!=='0') h.style.opacity=.18; } };
+}catch(e){}
+
+// ---------- partículas de efeito em POOL (bolhas, brasas, faíscas) ----------
+var fxPool=[], fxActive=[];
+function fxAcquire(){
+  for(var i=0;i<fxPool.length;i++) if(!fxPool[i].active) return fxPool[i];
+  if(fxPool.length>=42) return null;
+  var s=new THREE.Sprite(new THREE.SpriteMaterial({map:ssGlowTexture(),color:0xffffff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+  s.visible=false; scene.add(s);
+  var en={s:s,active:false,vx:0,vy:0,vz:0,t:0,life:1,sz:.2};
+  fxPool.push(en); return en;
+}
+function spawnFx(x,y,z,color,n,opts){
+  opts=opts||{};
+  for(var i=0;i<(n||1);i++){
+    var en=fxAcquire(); if(!en) return;
+    en.active=true; en.t=0; en.life=opts.life||.7;
+    en.vx=(Math.random()-.5)*.35; en.vy=opts.vy||1.1; en.vz=(Math.random()-.5)*.35;
+    en.sz=opts.size||.22;
+    en.s.position.set(x+(Math.random()-.5)*(opts.spread||.3), y, z+(Math.random()-.5)*(opts.spread||.3));
+    en.s.material.color.setHex(color); en.s.material.opacity=.9;
+    en.s.scale.set(en.sz,en.sz,1); en.s.visible=true;
+  }
+}
+
+// ---------- squash & stretch com overshoot (skill game-feel) ----------
+var pops=[], domPops=[];
+function backOut(k){ var c=1.70158, u=k-1; return 1+(c+1)*u*u*u+c*u*u; }
+function popScale(obj,peak,dur){
+  if(!obj||!obj.scale) return;
+  for(var i=pops.length-1;i>=0;i--) if(pops[i].obj===obj) pops.splice(i,1); // mata o tween anterior do mesmo objeto
+  pops.push({obj:obj,t:0,dur:dur||.32,peak:peak||1.22,bx:obj.scale.x,by:obj.scale.y,bz:obj.scale.z,mode:'pop'});
+}
+function squashObj(obj,dur){
+  if(!obj||!obj.scale) return;
+  for(var i=pops.length-1;i>=0;i--) if(pops[i].obj===obj) pops.splice(i,1);
+  pops.push({obj:obj,t:0,dur:dur||.22,peak:1,bx:obj.scale.x,by:obj.scale.y,bz:obj.scale.z,mode:'squash'});
+}
+function domPop(el,delay){
+  if(!el) return;
+  domPops.push({el:el,t:-(delay||0),dur:.38});
+}
+
+// ---------- laço de lapidação (tempo real) ----------
+var _plLast=performance.now(), _wasAir=false, _airT=0;
+function polishFrame(){
+  requestAnimationFrame(polishFrame);
+  var now=performance.now(), dt=Math.min(.05,(now-_plLast)/1000); _plLast=now;
+  var t=now/1000, i, p, k;
+  for(i=pops.length-1;i>=0;i--){
+    p=pops[i]; p.t+=dt; k=Math.min(1,p.t/p.dur);
+    if(p.mode==='squash'){ var sq=Math.sin(k*Math.PI); p.obj.scale.set(p.bx*(1+.07*sq), p.by*(1-.13*sq), p.bz*(1+.07*sq)); }
+    else { var f=backOut(k), sc=1+(p.peak-1)*f; p.obj.scale.set(p.bx*sc,p.by*sc,p.bz*sc); }
+    if(k>=1){ p.obj.scale.set(p.bx,p.by,p.bz); pops.splice(i,1); } // termina EXATO no repouso
+  }
+  for(i=domPops.length-1;i>=0;i--){
+    p=domPops[i]; p.t+=dt; if(p.t<0) continue; k=Math.min(1,p.t/p.dur);
+    p.el.style.transform='scale('+(0.55+0.45*backOut(k)).toFixed(3)+')';
+    if(k>=1){ p.el.style.transform=''; domPops.splice(i,1); }
+  }
+  for(i=fxActive.length-1;i>=0;i--){
+    var en=fxActive[i]; en.t+=dt;
+    if(en.t>=en.life){ en.active=false; en.s.visible=false; fxActive.splice(i,1); continue; }
+    en.s.position.x+=en.vx*dt; en.s.position.y+=en.vy*dt; en.s.position.z+=en.vz*dt;
+    en.s.material.opacity=.9*(1-en.t/en.life);
+    var gs=en.sz*(1+en.t/en.life*.6); en.s.scale.set(gs,gs,1);
+  }
+  // pouso com squash leve (só quando cai de verdade e não está rolando)
+  if(typeof P!=='undefined'&&P){
+    var air=(P.jumpH>0.03||P.vy!==0);
+    if(air){ _wasAir=true; _airT+=dt; }
+    else { if(_wasAir&&_airT>0.18&&P.state!=='roll'&&typeof player!=='undefined'&&player) squashObj(player,.22); _wasAir=false; _airT=0; }
+  }
+  dressAnimTick(dt,t);
+}
+function fxSpawnTracked(x,y,z,color,n,opts){ // spawnFx registrando no ativo
+  var before=fxPool.length;
+  spawnFx(x,y,z,color,n,opts);
+  for(var i=0;i<fxPool.length;i++) if(fxPool[i].active&&fxActive.indexOf(fxPool[i])<0) fxActive.push(fxPool[i]);
+}
+spawnFx=fxSpawnTracked;
+polishFrame();
+
+// ---------- combate: knockback com resistência de chefe + hit-stop por tier ----------
+var _w50Last=0;
+try{
+  var _fdDmg=damageEnemy;
+  damageEnemy=function(e,dmg,kx,kz){
+    if(e&&(kx||kz)){
+      if(e.isBoss||e.elite){ kx*=.3; kz*=.3; } // chefes resistem ao empurrão
+      else { e.kbVx=(e.kbVx||0)+(kx||0)*9; e.kbVz=(e.kbVz||0)+(kz||0)*9; kx*=.45; kz*=.45; } // resto vira VELOCIDADE que decai (não teleporte)
+    }
+    var hp0=e?e.hp:0, wasDead=e?e.dead:true;
+    _fdDmg(e,dmg,kx,kz);
+    if(e){
+      if(A11Y.reduceFlash&&e.flash>.4) e.flash=.4;
+      var delta=hp0-e.hp;
+      if(delta>=70) triggerHitStop(.11); // pancada grande = freeze de crítico
+      if(!wasDead&&e.dead){
+        if(e.isBoss||e.elite){ triggerHitStop(.14); shake=Math.max(shake,.85); }
+        else { triggerHitStop(.06); shake=Math.max(shake,.4); }
+        popScale(e.g,1.06,.18);
+      }
+      // água + raio: o +50% APARECE no alvo
+      if(curElement==='raio'&&delta>0&&window.__scenProps){
+        var ps=window.__scenProps();
+        for(var i=0;i<ps.length;i++){ var pr=ps[i]; if(!pr.dead&&pr.zone==='poca'&&Math.hypot(e.x-pr.x,e.z-pr.z)<pr.r){ if(!e._w50T||nowMs()-e._w50T>800){ e._w50T=nowMs(); spawnFloatG(e.x,3.1,e.z,'⚡ +50%','#ffe14d',1.05); spawnFx(e.x,1.2,e.z,0xffe14d,3,{vy:1.6,size:.2,life:.45}); } break; } }
+      }
+    }
+  };
+  var _fdHit=hitEnemies;
+  hitEnemies=function(dmg,kb){
+    var snap=[];
+    for(var i=0;i<enemies.length;i++){ var be=enemies[i]; if(be.isBoss||be.elite) snap.push([be,be.x,be.z]); }
+    var r=_fdHit(dmg,kb);
+    for(var j=0;j<snap.length;j++){ var se=snap[j][0]; se.x=snap[j][1]+(se.x-snap[j][1])*.3; se.z=snap[j][2]+(se.z-snap[j][2])*.3; } // chefe só sente 30% do empurrão do X
+    if(r&&curElement==='raio'&&window.__playerPuddle&&window.__playerPuddle()){
+      if(nowMs()-_w50Last>900){ _w50Last=nowMs(); spawnFloatG(P.pos.x,2.9,P.pos.z,'⚡ ÁGUA +50%!','#ffe14d',1.2); tone(1560,.09,'square',.06,2200); }
+    }
+    return r;
+  };
+}catch(e){}
+function nowMs(){ return performance.now(); }
+
+// ---------- inimigos: knockback suave + vida própria (idle/espécie/telegraph) ----------
+try{
+  var _fdAnim=animateEnemy;
+  animateEnemy=function(e,dt,t){
+    if(!e.dead&&e.riseT<=0&&(e.kbVx||e.kbVz)){ // deslize do knockback, decaindo
+      e.x+=e.kbVx*dt; e.z+=e.kbVz*dt;
+      var dec=Math.max(0,1-dt*6); e.kbVx*=dec; e.kbVz*=dec;
+      if(Math.abs(e.kbVx)<.02) e.kbVx=0; if(Math.abs(e.kbVz)<.02) e.kbVz=0;
+    }
+    var r=_fdAnim(e,dt,t);
+    enemyPolish(e,dt,t);
+    return r;
+  };
+}catch(e){}
+function enemyPolish(e,dt,t){
+  if(!e||e.dead||!e.b) return;
+  var landOk=!(e._landT>0);
+  if(e.state==='idle'){
+    e.b.rotation.z=Math.sin(t*1.4+e.ph)*.028; e._idleSway=1; // balanço vivo
+    if(landOk) e.b.position.y=Math.sin(t*1.9+e.ph)*.02; // respiração
+    if(!e.awake) e.helm.rotation.y=Math.sin(t*.45+e.ph)*.35; // olhar ao redor
+    if(e.species==='Gremlin'&&landOk){ e.b.position.y=Math.abs(Math.sin(t*6.5+e.ph))*.05; e.helm.rotation.z=Math.sin(t*9+e.ph)*.06; } // inquieto
+  } else if(e._idleSway){ e.b.rotation.z=0; e._idleSway=0; if(e.helm.rotation.y) e.helm.rotation.y*=Math.max(0,1-dt*8); }
+  if(e.species==='Serpente'&&e.state==='chase'){ e.b.rotation.y=Math.sin(t*5.5+e.ph)*.3; e.b.position.x=Math.sin(t*5.5+e.ph)*.07; e._serp=1; } // deslize em S
+  else if(e._serp){ e.b.rotation.y=0; e.b.position.x=0; e._serp=0; }
+  if(e.state==='telegraph'){ // ANTECIPAÇÃO no corpo (não só na marca do chão)
+    var k=Math.min(1,e.t/.55);
+    e.b.rotation.x=-.22*k; e._teleLean=1;
+    if(e.wings){ var wf=Math.sin(t*30)*.5*k; e.wings[0].rotation.z+=-wf; e.wings[1].rotation.z+=wf; } // Harpia bate as asas antes do Rasante
+    if(e.species==='Ciclope') e.armR.rotation.x+=-.9*k; // Ciclope ergue o arpão
+  } else if(e._teleLean){ e.b.rotation.x=0; e._teleLean=0; }
+}
+
+// ---------- pops de interface e de conquista ----------
+try{
+  var _fdItem=spawnItem;
+  spawnItem=function(ft,px,pz){ var n0=groundItems.length; _fdItem(ft,px,pz); if(groundItems.length>n0){ var it=groundItems[groundItems.length-1]; if(it) popScale(it.core,1.35,.35); } };
+  var _fdShop=openShop;
+  openShop=function(){ _fdShop(); var cards=document.querySelectorAll('#upGrid .up-card'); for(var i=0;i<cards.length;i++) domPop(cards[i],i*70); };
+  var _fdXP=gainXP;
+  gainXP=function(n){ var fs=formState[selClass], lv0=fs?fs.lvl:1; _fdXP(n); var fs2=formState[selClass]; if(fs2&&fs2.lvl>lv0&&typeof player!=='undefined'&&player){ popScale(player,1.09,.34); spawnSoulBurst(P.pos.x,1.6,P.pos.z,1.6); } };
+  var _fdCollect=collectItem;
+  collectItem=function(idx){ var it=groundItems[idx]; _fdCollect(idx); if(it&&it.type==='bau'&&typeof player!=='undefined'&&player) popScale(player,1.07,.3); };
+  var _fdClass=applyClass;
+  applyClass=function(){ _fdClass(); if(started&&typeof player!=='undefined'&&player){ popScale(player,1.08,.3); spawnSoulBurst(P.pos.x,1.4,P.pos.z,1.3); } }; // troca de forma com transição visível
+}catch(e){}
+try{ // troca de postura da Malandra com transição visível
+  if(typeof toggleStance==='function'){ var _fdStance=toggleStance; toggleStance=function(){ _fdStance(); if(typeof player!=='undefined'&&player) popScale(player,1.1,.3); spawnSoulBurst(P.pos.x,1.4,P.pos.z,1.2); }; }
+}catch(e){}
+
+// ---------- AMBIENTAÇÃO por Ato ----------
+var AMB={
+ 1:{fog:.020,size:.30,spd:.16,ground:0x8f897c}, 2:{fog:.030,size:.26,spd:.05,ground:0x77875e},
+ 3:{fog:.020,size:.30,spd:.20,ground:0x9a8a6a}, 4:{fog:.026,size:.22,spd:.55,ground:0x6a5138},
+ 5:{fog:.042,size:.30,spd:.08,ground:0x5c5468}, 6:{fog:.030,size:.30,spd:.12,ground:0x5f7268},
+ 7:{fog:.032,size:.26,spd:.10,ground:0x8a7f66}, 8:{fog:.030,size:.26,spd:.40,ground:0x5c4a6e},
+ 9:{fog:.027,size:.34,spd:-.95,ground:0xb9c6cc}, 10:{fog:.024,size:.30,spd:.25,ground:0x7a6a5e},
+ 11:{fog:.014,size:.30,spd:.06,ground:0xa8a184}, 12:{fog:.018,size:.30,spd:.30,ground:0xb0a888}
+};
+var dress={group:null,gulls:[],lanterns:[],lava:null,storm:false,flashT:0,skySave:0};
+function buildDressing(act){
+  if(dress.group){ scene.remove(dress.group); dress.group=null; }
+  dress.gulls=[]; dress.lanterns=[]; dress.lava=null; dress.storm=false;
+  var g=new THREE.Group(); dress.group=g; scene.add(g);
+  var dark=new THREE.MeshBasicMaterial({color:0x14110c});
+  function bx(w,h,d,x,y,z){ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),dark); m.position.set(x,y,z); g.add(m); return m; }
+  if(act===1){ // navios no horizonte + gaivotas
+    [[-27,-18,.5],[24,-28,-.4]].forEach(function(s){ bx(5,1.6,.8,s[0],.8,s[1]); bx(.35,4,.35,s[0],3.4,s[1]); var sail=bx(2.6,2.8,.1,s[0]+.9,3.2,s[1]); sail.rotation.z=s[2]*.3; });
+    for(var i=0;i<3;i++){ var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:ssGlowTexture(),color:0xffffff,transparent:true,opacity:.85,depthWrite:false})); sp.scale.set(1.3,.7,1); g.add(sp); dress.gulls.push({s:sp,cx:-10+((i*13)%17),cy:8.5+i,cz:-16-((i*7)%8),r:5+i*1.7,ph:i*2.1,sp:.14+((i*7)%5)*.03}); }
+  } else if(act===4){ // rio de lava brilhando no horizonte
+    var lv=new THREE.Mesh(new THREE.PlaneGeometry(44,2.8), new THREE.MeshBasicMaterial({color:0xff6a1e,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+    lv.rotation.x=-Math.PI/2; lv.position.set(0,.07,-32); g.add(lv); dress.lava=lv;
+  } else if(act===6){ // lanternas do Estige flutuando
+    for(var j=0;j<3;j++){ var la=new THREE.Sprite(new THREE.SpriteMaterial({map:ssGlowTexture(),color:0x9fe8c8,transparent:true,opacity:.9,depthWrite:false})); var an=j/3*Math.PI*2+.7; la.position.set(Math.cos(an)*19,2.4+j*.6,Math.sin(an)*19); la.scale.set(1.5,1.5,1); g.add(la); dress.lanterns.push({s:la,y:2.4+j*.6,ph:j*2.2}); }
+  } else if(act===11){ // arco-íris do Pórtico Celeste
+    var rb=new THREE.Mesh(new THREE.TorusGeometry(24,.5,6,40,Math.PI), new THREE.MeshBasicMaterial({color:0xff9ec4,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+    rb.position.set(0,0,-40); g.add(rb);
+    var rb2=new THREE.Mesh(new THREE.TorusGeometry(22.6,.5,6,40,Math.PI), new THREE.MeshBasicMaterial({color:0x8ec9ff,transparent:true,opacity:.13,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+    rb2.position.set(0,0,-40); g.add(rb2);
+  } else if(act===12){ // o trono de Zeus ao fundo + tempestade
+    bx(9,2.6,3,-14,1.3,-33); bx(9,8,1.6,-14,6.5,-34); bx(1.5,6.5,1.5,-18.5,3.2,-33); bx(1.5,6.5,1.5,-9.5,3.2,-33);
+    dress.storm=true;
+  }
+}
+function applyAmb(act){
+  var cfg=AMB[act]||AMB[1];
+  try{
+    if(scene.fog) scene.fog.density=cfg.fog;
+    if(typeof points!=='undefined'&&points.material){ points.material.size=cfg.size; }
+    if(typeof pSpd!=='undefined'){ for(var i=0;i<pSpd.length;i++) pSpd[i]=cfg.spd*(0.7+((i*37)%10)/14); }
+    if(typeof ground!=='undefined'&&ground.material) ground.material.color.setHex(cfg.ground);
+  }catch(e){}
+  buildDressing(act);
+}
+function dressAnimTick(dt,t){
+  if(typeof dress==='undefined'||!dress||!dress.group) return;
+  for(var i=0;i<dress.gulls.length;i++){ var gu=dress.gulls[i]; var a=t*gu.sp+gu.ph; gu.s.position.set(gu.cx+Math.cos(a)*gu.r, gu.cy+Math.sin(t*.9+gu.ph)*.5, gu.cz+Math.sin(a)*gu.r); }
+  for(var j=0;j<dress.lanterns.length;j++){ var la=dress.lanterns[j]; la.s.position.y=la.y+Math.sin(t*.8+la.ph)*.35; }
+  if(dress.lava) dress.lava.material.opacity=.42+Math.sin(t*2.2)*.13;
+  if(dress.storm&&started&&!gameOver){
+    if(dress.flashT>0){ dress.flashT-=dt; if(dress.flashT<=0&&scene.background) scene.background.setHex(dress.skySave); }
+    else if(Math.random()<dt*.22&&!A11Y.reduceFlash){ dress.skySave=scene.background?scene.background.getHex():0; if(scene.background) scene.background.setHex(0x93a7cc); dress.flashT=.09; }
+  }
+}
+var _ambAct=0, _wasRising=false;
+setInterval(function(){
+  if(!prog) return;
+  if(prog.act!==_ambAct){ _ambAct=prog.act; applyAmb(prog.act); }
+  var risingNow=(window.__elevRising===true);
+  if(_wasRising&&!risingNow){ applyAmb(prog.act); } // devolve o perfil de partículas do Ato ao fim da subida
+  _wasRising=risingNow;
+},450);
+
+// ---------- LEGIBILIDADE DOS ELEMENTOS DO CHÃO ----------
+var TRAIL_INFO={
+ gelo:{icon:'❄️',txt:'Gelo — deixa os inimigos lentos',cor:'#59e3ff',fx:0x59e3ff},
+ veneno:{icon:'🧪',txt:'Veneno — dano por tempo',cor:'#7de05a',fx:0x7de05a},
+ fogo:{icon:'🔥',txt:'Fogo — queima quem pisar',cor:'#ff8a3c',fx:0xff8a3c},
+ agua:{icon:'💧',txt:'Água — atrasa e fere · raio conduz +50%',cor:'#3f8cff',fx:0x3f8cff},
+ raio:{icon:'⚡',txt:'Raio — atordoa e fere',cor:'#ffe14d',fx:0xffe14d},
+ terra:{icon:'🪨',txt:'Terra — dano bruto',cor:'#d8b25a',fx:0xb08954},
+ ar:{icon:'🌪️',txt:'Ar — empurra os inimigos',cor:'#f2f2ea',fx:0xf2f2ea}
+};
+function groundLabel(x,y,z,text,color,obj,cd){
+  var now=nowMs();
+  if(obj){ if(now-(obj._lblT||0)<(cd||3200)) return; obj._lblT=now; }
+  spawnFloatG(x,y,z,text,color,1.0);
+}
+setInterval(function(){
+  if(!started||gameOver||gamePaused) return;
+  var px=P.pos.x, pz=P.pos.z, now=nowMs(), i, j;
+  // poças de veneno da Serpente
+  var puds=window.__venomPuddles||[];
+  for(i=0;i<puds.length;i++){
+    var pu=puds[i], dp=Math.hypot(px-pu.x,pz-pu.z);
+    if(dp<5) groundLabel(pu.x,1.7,pu.z,'🧪 Poça de veneno — dano por tempo','#7de05a',pu);
+    if(Math.random()<.55) spawnFx(pu.x+(Math.random()-.5)*2.6,.3,pu.z+(Math.random()-.5)*2.6,0x7de05a,1,{vy:.55,size:.17,life:.85,spread:.2}); // bolhas ambientes: a poça está VIVA
+    if(dp<pu.r&&P.jumpH<0.6&&now-(pu._tickT||0)>500){ pu._tickT=now; spawnFloatG(px,2.5,pz,'🧪 −11','#7de05a',.95); noiseBurst(.07,1600,'highpass'); } // tick visível nela
+    for(j=0;j<enemies.length;j++){ var en=enemies[j]; if(!en.dead&&en.species!=='Serpente'&&Math.hypot(en.x-pu.x,en.z-pu.z)<pu.r&&now-(en._pudT||0)>600){ en._pudT=now; spawnFloatG(en.x,2.3,en.z,'−4','#7de05a',.85); spawnFx(en.x,.35,en.z,0x7de05a,2,{vy:.8,size:.18,life:.6}); } }
+  }
+  // rastros elementais do dash giratório
+  for(i=0;i<trailPatches.length;i++){
+    var tp=trailPatches[i], inf=TRAIL_INFO[tp.el]; if(!inf) continue;
+    if(Math.hypot(px-tp.x,pz-tp.z)<4.5) groundLabel(tp.x,1.6,tp.z,inf.icon+' '+inf.txt,inf.cor,tp,3600);
+    for(j=0;j<enemies.length;j++){ var e2=enemies[j]; if(!e2.dead&&e2.riseT<=0&&Math.hypot(e2.x-tp.x,e2.z-tp.z)<1.35){ if(now-(tp._fxT||0)>320){ tp._fxT=now; spawnFx(e2.x,.35,e2.z,inf.fx,2,{vy:1.2,size:.2,life:.5}); if(tp.el==='raio') tone(1900,.06,'square',.045,2600); } break; } }
+  }
+  // zonas do cenário: poça d'água, lava, brasa roxa, fogueira
+  if(window.__scenProps){
+    var ps=window.__scenProps();
+    for(i=0;i<ps.length;i++){
+      var pr=ps[i]; if(pr.dead||!pr.zone) continue;
+      if(Math.hypot(px-pr.x,pz-pr.z)>5.2) continue;
+      if(pr.zone==='poca') groundLabel(pr.x,1.7,pr.z,"💧 Poça d'água — fique nela e use RAIO: +50%",'#7fd4ff',pr);
+      else if(pr.zone==='lava') groundLabel(pr.x,1.7,pr.z,'🔥 Lava — queima quem pisar','#ff8a3c',pr);
+      else if(pr.zone==='brasaRoxa') groundLabel(pr.x,1.7,pr.z,'💜 Brasa roxa — queima quem pisar','#c9a8ff',pr);
+      else if(pr.zone==='fogueira') groundLabel(pr.x,2.0,pr.z,pr.lit?'🔥 Fogueira acesa — área em chamas':'🔥 Fogueira — fogo a acende','#ffb36b',pr);
+    }
+  }
+  // zonas dinâmicas de fogo (fogueira acesa, glifos)
+  if(window.__dynZones){
+    var dzs=window.__dynZones();
+    for(i=0;i<dzs.length;i++){
+      var dz=dzs[i]; if(dz.kind!=='fire') continue;
+      if(Math.hypot(px-dz.x,pz-dz.z)<5.2) groundLabel(dz.x,1.7,dz.z,'🔥 Chamas — queimam quem pisar','#ff8a3c',dz);
+      if(Math.random()<.7) spawnFx(dz.x+(Math.random()-.5)*3.4,.3,dz.z+(Math.random()-.5)*3.4,0xff8a3c,1,{vy:1.5,size:.22,life:.7,spread:.2}); // brasas subindo
+      for(j=0;j<enemies.length;j++){ var e3=enemies[j]; if(!e3.dead&&Math.hypot(e3.x-dz.x,e3.z-dz.z)<dz.r&&now-(e3._fireT||0)>550){ e3._fireT=now; spawnFloatG(e3.x,2.3,e3.z,'−6','#ff8a3c',.85); spawnFx(e3.x,.4,e3.z,0xff8a3c,2,{vy:1.3,size:.2,life:.55}); } }
+      if(Math.hypot(px-dz.x,pz-dz.z)<dz.r&&now-(dz._pTickT||0)>500){ dz._pTickT=now; spawnFloatG(px,2.5,pz,'🔥 −2','#ff8a3c',.9); }
+    }
+  }
+  // itens no chão ganham nome ao chegar perto
+  for(i=0;i<groundItems.length;i++){
+    var it=groundItems[i];
+    if(Math.hypot(px-it.x,pz-it.z)<4) groundLabel(it.x,1.9,it.z,it.def.icon+' '+it.def.name+' — '+it.def.label,'#'+(it.def.color||0xffffff).toString(16).padStart(6,'0'),it,3400);
+  }
+},170);
+
+// ---------- MENU DE PAUSA minimalista + VOLTAR DE FASE ----------
+var furthestIdx=0, pauseOpen=false, viewAct=1, viewMap=1;
+function idxOf(o){ return ((o.act-1)*5+(o.map-1))*10+(o.phase-1); }
+function idxParts(idx){ return {act:Math.floor(idx/50)+1, map:Math.floor((idx%50)/10)+1, phase:(idx%10)+1}; }
+var pauseMenu=document.createElement('div'); pauseMenu.className='pmOverlay';
+pauseMenu.innerHTML='<div class="pmCard"><div class="pmTitle">⏸ Pausa</div>'
+ +'<button class="pmBtn" id="pmGo">▶ Continuar</button>'
+ +'<button class="pmBtn" id="pmMap">🗺️ Mapa</button>'
+ +'<button class="pmBtn" id="pmHelp">❓ Ajuda</button></div>';
+document.body.appendChild(pauseMenu);
+var phaseMenu=document.createElement('div'); phaseMenu.className='pmOverlay'; phaseMenu.style.zIndex=36;
+phaseMenu.innerHTML='<div class="pmCard"><div class="pmTitle">🗺️ Mapa</div>'
+ +'<div class="pmNav"><button id="pmActPrev">‹</button><span id="pmActLbl"></span><button id="pmActNext">›</button></div>'
+ +'<div class="pmNav"><button id="pmMapPrev">‹</button><span id="pmMapLbl"></span><button id="pmMapNext">›</button></div>'
+ +'<div class="phGrid" id="pmGrid"></div>'
+ +'<div class="pmSmall" id="pmCur"></div>'
+ +'<button class="pmBtn" id="pmBack">⬅ Voltar</button></div>';
+document.body.appendChild(phaseMenu);
+var pauseBtn=document.createElement('button'); pauseBtn.id='btnPauseMenu'; pauseBtn.textContent='⏸'; pauseBtn.title='Pausar';
+document.body.appendChild(pauseBtn);
+function openPause(){
+  if(!started||gameOver) return;
+  var up=document.getElementById('upgradeScreen'); if(up&&!up.classList.contains('hidden')) return;
+  pauseOpen=true; gamePaused=true; pauseMenu.style.display='flex'; phaseMenu.style.display='none';
+}
+function closePause(){ pauseOpen=false; gamePaused=false; pauseMenu.style.display='none'; phaseMenu.style.display='none'; }
+function renderPhaseMap(){
+  var maxAct=Math.floor(furthestIdx/50)+1;
+  viewAct=Math.max(1,Math.min(maxAct,viewAct));
+  var maxMap=(viewAct===maxAct)? Math.floor((furthestIdx%50)/10)+1 : 5;
+  viewMap=Math.max(1,Math.min(maxMap,viewMap));
+  document.getElementById('pmActLbl').textContent='Ato '+ROMAN[viewAct-1];
+  document.getElementById('pmMapLbl').textContent='Mapa '+viewMap;
+  document.getElementById('pmActPrev').disabled=viewAct<=1;
+  document.getElementById('pmActNext').disabled=viewAct>=maxAct;
+  document.getElementById('pmMapPrev').disabled=viewMap<=1;
+  document.getElementById('pmMapNext').disabled=viewMap>=maxMap;
+  var grid=document.getElementById('pmGrid'); grid.innerHTML='';
+  var cur=idxOf(prog);
+  for(var ph=1;ph<=10;ph++){
+    (function(ph){
+      var idx=((viewAct-1)*5+(viewMap-1))*10+(ph-1);
+      var b=document.createElement('button'); b.className='phDot'; b.textContent=ph;
+      if(idx>furthestIdx){ b.className+=' lock'; b.disabled=true; }
+      else if(idx===cur){ b.className+=' cur'; }
+      else b.addEventListener('click',function(){ travelTo(idx); });
+      grid.appendChild(b);
+    })(ph);
+  }
+  document.getElementById('pmCur').textContent='Você está: Ato '+ROMAN[prog.act-1]+' • Mapa '+prog.map+' • Fase '+prog.phase;
+}
+function travelTo(idx){
+  var p=idxParts(idx);
+  prog.act=p.act; prog.map=p.map; prog.phase=p.phase;
+  closePause();
+  var hs=document.getElementById('helpScreen'); if(hs) hs.classList.remove('open');
+  recomputeProgression(true);
+  P.hp=Math.min(P.hpMax,P.hp+P.hpMax*0.3); // mesmo fôlego da troca de fase normal
+  P.state='idle'; P.stateT=0; cancelCharge();
+  clearEnemies(); clearItems(); clearTrails(); clearEProjs();
+  phaseActive=false; portalActive=false; setPortalAura(false);
+  zeusRef=null; winShown=false;
+  startPhase();
+  if(window.__enterArrival) window.__enterArrival();
+  updateHUD(); updateXPUI(); updateBuffUI();
+  showMsg('🗺️ Ato '+ROMAN[p.act-1]+' • Mapa '+p.map+' • Fase '+p.phase,false,1800);
+  tone(660,.25,'sine',.12,990);
+}
+document.getElementById('pmGo').addEventListener('click',closePause);
+document.getElementById('pmMap').addEventListener('click',function(){ viewAct=prog.act; viewMap=prog.map; renderPhaseMap(); pauseMenu.style.display='none'; phaseMenu.style.display='flex'; });
+document.getElementById('pmHelp').addEventListener('click',function(){ var hs=document.getElementById('helpScreen'); if(hs) hs.classList.add('open'); });
+document.getElementById('pmBack').addEventListener('click',function(){ phaseMenu.style.display='none'; pauseMenu.style.display='flex'; });
+document.getElementById('pmActPrev').addEventListener('click',function(){ viewAct--; renderPhaseMap(); });
+document.getElementById('pmActNext').addEventListener('click',function(){ viewAct++; renderPhaseMap(); });
+document.getElementById('pmMapPrev').addEventListener('click',function(){ viewMap--; renderPhaseMap(); });
+document.getElementById('pmMapNext').addEventListener('click',function(){ viewMap++; renderPhaseMap(); });
+pauseBtn.addEventListener('click',function(){ if(pauseOpen) closePause(); else openPause(); });
+addEventListener('keydown',function(e){
+  if(e.code!=='Escape'&&e.code!=='KeyP') return;
+  var hs=document.getElementById('helpScreen');
+  if(hs&&hs.classList.contains('open')){ hs.classList.remove('open'); return; }
+  if(!started||gameOver) return;
+  if(phaseMenu.style.display==='flex'){ phaseMenu.style.display='none'; pauseMenu.style.display='flex'; return; }
+  if(pauseOpen) closePause(); else openPause();
+});
+// ---------- farm ao voltar de fase: o nível NUNCA cai ----------
+// charLvl (que define a vida máxima) vinha só do progresso: ao viajar para
+// trás ele cairia. Agora ele tem piso no maior nível já alcançado na run —
+// voltar de fase mantém o poder, e o XP das formas (que é por XP acumulado)
+// continua subindo com os abates daquela fase, na taxa dela.
+var charLvlPeak=1;
+try{ var _lfp0=levelForProgress; levelForProgress=function(){ var v=_lfp0(); if(v>charLvlPeak) charLvlPeak=v; return v<charLvlPeak?charLvlPeak:v; }; }catch(e){}
+// fase já limpa (replay): fotografada no início da fase — baú nela dá só
+// +150 almas, sem peça (regra aplicada em collectItem e no Baú do Céu)
+window.__phaseReplay=false;
+try{ var _spFD=startPhase; startPhase=function(){ window.__phaseReplay=(idxOf(prog)<furthestIdx); _spFD(); }; }catch(e){}
+try{ var _fdReset2=resetGame; resetGame=function(){ furthestIdx=0; charLvlPeak=1; window.__phaseReplay=false; _fdReset2(); }; }catch(e){}
+setInterval(function(){ // progresso máximo da run (o que está desbloqueado no Mapa)
+  if(started&&!gameOver){ var ci=idxOf(prog); if(ci>furthestIdx) furthestIdx=ci; }
+  if(pauseOpen&&started&&!gameOver) gamePaused=true; // o menu de pausa é dono do pause enquanto aberto
+},300);
 })();
 </script>
 </body>
